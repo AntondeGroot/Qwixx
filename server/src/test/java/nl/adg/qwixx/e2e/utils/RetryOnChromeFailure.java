@@ -51,7 +51,7 @@ public @interface RetryOnChromeFailure {
             int maxTimes = ann != null ? ann.times() : DEFAULT_TIMES;
 
             int attempt = ctx.getStore(NS)
-                    .getOrComputeIfAbsent("attempt", k -> 1, Integer.class);
+                    .computeIfAbsent("attempt", k -> 1, Integer.class);
 
             if (attempt >= maxTimes) throw t;
 

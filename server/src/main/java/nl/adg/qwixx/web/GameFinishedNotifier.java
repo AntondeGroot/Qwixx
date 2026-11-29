@@ -7,7 +7,7 @@ import nl.adg.qwixx.game.SessionStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Component
 public class GameFinishedNotifier {
@@ -16,7 +16,7 @@ public class GameFinishedNotifier {
 
     @SuppressWarnings("PMD.LooseCoupling")
     private final ConcurrentHashMap<String, String> callbacks = new ConcurrentHashMap<>();
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestClient restClient = RestClient.create();
 
     public void register(String sessionId, @Nullable String callbackUrl) {
         if (callbackUrl != null && !callbackUrl.isBlank()) {
@@ -29,7 +29,7 @@ public class GameFinishedNotifier {
         String url = callbacks.remove(sessionId);
         if (url == null) return;
         try {
-            restTemplate.postForObject(url, null, Void.class);
+            restClient.post().uri(url).retrieve().toBodilessEntity();
             logger.info("Game-finished callback sent for session {}", sessionId);
         } catch (Exception e) {
             logger.warn("Game-finished callback failed for session {}: {}", sessionId, e.getMessage());

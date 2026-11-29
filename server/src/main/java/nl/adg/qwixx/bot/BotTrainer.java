@@ -1,6 +1,4 @@
 package nl.adg.qwixx.bot;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -10,6 +8,7 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.function.Function;
 import nl.adg.qwixx.game.options.GameSettings;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Hill-climbing trainer for {@link BotProfile}.

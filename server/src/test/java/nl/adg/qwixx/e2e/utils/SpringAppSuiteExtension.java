@@ -28,10 +28,10 @@ public class SpringAppSuiteExtension implements BeforeAllCallback, TestWatcher {
   public void beforeAll(ExtensionContext context) {
     context.getRoot()
         .getStore(NAMESPACE)
-        .getOrComputeIfAbsent("spring-app", key -> new SpringAppResource(), SpringAppResource.class);
+        .computeIfAbsent("spring-app", key -> new SpringAppResource(), SpringAppResource.class);
   }
 
-  private static class SpringAppResource implements ExtensionContext.Store.CloseableResource {
+  private static class SpringAppResource implements AutoCloseable {
     private boolean started = false;
 
     private SpringAppResource() {

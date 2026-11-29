@@ -3,15 +3,13 @@ package nl.adg.qwixx.e2e.helpers;
 import java.util.List;
 import java.util.Map;
 import nl.adg.qwixx.e2e.utils.SpringAppTestHelper;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 public class ApiHelper {
 
     private static String baseUrl() { return "http://127.0.0.1:" + SpringAppTestHelper.getPort(); }
-    private final RestTemplate http = new RestTemplate();
+    private final RestClient http = RestClient.create();
 
     // ---------- GAME LIFECYCLE ----------
 
@@ -54,7 +52,7 @@ public class ApiHelper {
     public List<String> getPlayerIds(String sessionId) {
         @SuppressWarnings("unchecked")
         List<Map<String, Object>> players =
-                http.getForObject(baseUrl() + "/games/" + sessionId + "/players", List.class);
+                get("/games/" + sessionId + "/players", List.class);
         return players.stream().map(p -> (String) p.get("id")).toList();
     }
 
@@ -140,7 +138,7 @@ public class ApiHelper {
 
     @SuppressWarnings("unchecked")
     public Map<String, Object> getGameState(String sessionId) {
-        return http.getForObject(baseUrl() + "/gamestates/" + sessionId, Map.class);
+        return get("/gamestates/" + sessionId, Map.class);
     }
 
     /** Returns the server-assigned UUID for the row at {@code rowIndex} in the given player's sheet layout. */
@@ -186,7 +184,7 @@ public class ApiHelper {
 
     @SuppressWarnings("unchecked")
     public Map<String, Object> getLobby(String sessionId) {
-        return http.getForObject(baseUrl() + "/games/" + sessionId + "/lobby", Map.class);
+        return get("/games/" + sessionId + "/lobby", Map.class);
     }
 
     @SuppressWarnings("unchecked")
@@ -206,7 +204,7 @@ public class ApiHelper {
     }
 
     public void leaveGame(String sessionId, String playerId) {
-        http.delete(baseUrl() + "/games/" + sessionId + "/players/" + playerId);
+        http.delete().uri(baseUrl() + "/games/" + sessionId + "/players/" + playerId).retrieve().toBodilessEntity();
     }
 
     public void restartGame(String sessionId) {
@@ -219,15 +217,23 @@ public class ApiHelper {
 
     // ---------- PRIVATE ----------
 
+    private <T> T get(String path, Class<T> responseType) {
+        return http.get().uri(baseUrl() + path).retrieve().body(responseType);
+    }
+
     private <T> T post(String path, Object body, Class<T> responseType) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        return http.postForObject(baseUrl() + path, new HttpEntity<>(body, headers), responseType);
+        RestClient.RequestBodySpec request = http.post().uri(baseUrl() + path);
+        if (body != null) {
+            request.contentType(MediaType.APPLICATION_JSON).body(body);
+        }
+        return request.retrieve().body(responseType);
     }
 
     private void put(String path, Object body) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        http.put(baseUrl() + path, new HttpEntity<>(body, headers));
+        http.put().uri(baseUrl() + path)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(body)
+                .retrieve()
+                .toBodilessEntity();
     }
 }

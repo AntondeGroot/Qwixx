@@ -67,16 +67,16 @@
       <artifactId>swagger-annotations</artifactId>
       <version>3.0.0</version>
     </dependency>
-    <dependency>
-      <groupId>org.openapitools</groupId>
-      <artifactId>jackson-databind-nullable</artifactId>
-      <version>0.2.13</version>
-    </dependency>
 
     <!-- Testing -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc-test</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -399,10 +399,10 @@
                 <delegatePattern>true</delegatePattern>
                 <sourceFolder>src/main/java</sourceFolder>
                 <useJakartaEe>true</useJakartaEe>
-                <!-- Optional (non-required) container fields default to null, not an empty
-                     collection, so NullAway sees their real nullability and the wire keeps
-                     omitting them (e.g. bonusNumbers for standard games, availableMoves offline). -->
+                <useSpringBoot4>true</useSpringBoot4>
+                <useJspecify>true</useJspecify>
                 <containerDefaultToNull>true</containerDefaultToNull>
+                <openApiNullable>false</openApiNullable>
               </configOptions>
             </configuration>
           </execution>
@@ -527,6 +527,11 @@
         <dependency>
           <groupId>org.junit.platform</groupId>
           <artifactId>junit-platform-engine</artifactId>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-webmvc-test</artifactId>
           <scope>test</scope>
         </dependency>
       </dependencies>

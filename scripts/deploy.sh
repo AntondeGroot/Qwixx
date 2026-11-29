@@ -47,17 +47,22 @@ mvn clean verify -P frontend --file server/pom.xml
 
 # Tomcat itself is provisioned by the GameRoom project (setup-tomcat.sh); this script only drops
 # the WAR in. qwixx.war is served at /qwixx, the prefix the client is built for.
-WEBAPPS=/var/lib/tomcat10/webapps
-TOMCAT_URL=http://127.0.0.1:8090
-LOG_FILE=/var/log/tomcat10/qwixx.log
+# Use whichever tomcat<N> is running, so a Tomcat upgrade there needs no change here.
+TOMCAT=$($SSH "systemctl list-units 'tomcat*.service' --state=active --no-legend --plain \
+  | awk '{print \$1}' | sed 's/\.service\$//' | grep -E '^tomcat[0-9]+\$' | sort -V | tail -1")
+TOMCAT_PORT="${TOMCAT_PORT:-8090}"
+WEBAPPS=/var/lib/$TOMCAT/webapps
+TOMCAT_URL=http://127.0.0.1:$TOMCAT_PORT
+LOG_FILE=/var/log/$TOMCAT/qwixx.log
 
-if ! $SSH "test -d $WEBAPPS"; then
-  echo "❌ No Tomcat on $TARGET. Run ./setup-tomcat.sh in the GameRoom project first."
+if [ -z "$TOMCAT" ] || ! $SSH "test -d $WEBAPPS"; then
+  echo "❌ No running Tomcat on $TARGET. Run ./setup-tomcat.sh in the GameRoom project first."
   exit 1
 fi
+echo "🐱 Deploying into $TOMCAT ($WEBAPPS)"
 
 echo "⚙️  Ensuring application override config exists..."
-# Tomcat's unit only lets the JVM write under /var/log/tomcat10, so the log lives there.
+# Tomcat's unit only lets the JVM write under /var/log/tomcat<N>, so the log lives there.
 $SSH "
 sudo mkdir -p /opt/qwixx
 if [ ! -f /opt/qwixx/application-override.yaml ]; then
@@ -68,8 +73,10 @@ logging:
     name: $LOG_FILE
 EOF
 fi
-# Migrate an override written for the old standalone service: its log dir isn't writable from Tomcat.
-sudo sed -i -e 's|/opt/qwixx/logs/qwixx.log|$LOG_FILE|' -e '/nginx strips \/qwixx\/ prefix/d' \
+# Migrate an override written for the old standalone service or an older Tomcat: neither log dir
+# is writable from the current Tomcat.
+sudo sed -i -E -e 's#(/opt/qwixx/logs|/var/log/tomcat[0-9]+)/qwixx\.log#$LOG_FILE#' \
+  -e '/nginx strips \/qwixx\/ prefix/d' \
   /opt/qwixx/application-override.yaml"
 
 echo "📦 Uploading..."
@@ -87,7 +94,7 @@ $SSH "for i in \$(seq 1 90); do
   if [ $WEBAPPS/qwixx -nt $WEBAPPS/qwixx.war ] && curl -sf -o /dev/null $TOMCAT_URL/qwixx/; then exit 0; fi
   sleep 2
 done
-echo '❌ Qwixx did not come up in Tomcat. See $LOG_FILE and journalctl -u tomcat10.'
+echo '❌ Qwixx did not come up in Tomcat. See $LOG_FILE and journalctl -u $TOMCAT.'
 exit 1"
 
 echo "🧹 Retiring the standalone service..."

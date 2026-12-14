@@ -1,33 +1,63 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "timezone": "Europe/Amsterdam",
+  "schedule": [
+    "* * * * 6"
+  ],
   "extends": [
     "config:recommended"
   ],
+  "reviewers": [
+    "AntondeGroot"
+  ],
+  "assignAutomerge": true,
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "automerge": true,
       "automergeType": "pr",
       "automergeStrategy": "squash"
     },
     {
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchManagers": ["npm"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchManagers": [
+        "npm"
+      ],
       "groupName": "client minor and patch updates"
     },
     {
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchManagers": ["maven", "maven-wrapper"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchManagers": [
+        "maven",
+        "maven-wrapper"
+      ],
       "groupName": "server minor and patch updates"
     },
     {
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchManagers": [
+        "github-actions"
+      ],
       "groupName": "GitHub Actions minor and patch updates"
     },
     {
       "description": "Linters tighten rules in minor releases; keep them out of the library bumps so a red build points at one tool",
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "matchPackageNames": [
         "eslint",
         "@eslint/**",
@@ -41,7 +71,10 @@
     },
     {
       "description": "Static-analysis and quality gates; same reasoning as the client lint tooling",
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "matchPackageNames": [
         "com.puppycrawl.tools:checkstyle",
         "org.apache.maven.plugins:maven-checkstyle-plugin",
@@ -58,7 +91,9 @@
       "groupName": "server quality-gate tooling"
     },
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "matchPackageNames": [
         "@angular/**",
         "angular-eslint",
@@ -70,17 +105,27 @@
       "groupName": "Angular ecosystem"
     },
     {
-      "matchUpdateTypes": ["major"],
-      "matchPackageNames": ["@ngx-translate/**"],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "matchPackageNames": [
+        "@ngx-translate/**"
+      ],
       "groupName": "ngx-translate"
     },
     {
-      "matchUpdateTypes": ["major"],
-      "matchPackageNames": ["org.springframework.boot:**"],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "matchPackageNames": [
+        "org.springframework.boot:**"
+      ],
       "groupName": "Spring Boot"
     },
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "matchPackageNames": [
         "io.swagger.core.v3:**",
         "org.openapitools:**"
@@ -88,7 +133,9 @@
       "groupName": "OpenAPI"
     },
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "matchPackageNames": [
         "org.seleniumhq.selenium:**",
         "io.github.bonigarcia:webdrivermanager"

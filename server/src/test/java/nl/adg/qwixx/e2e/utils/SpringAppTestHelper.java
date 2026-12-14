@@ -54,11 +54,15 @@ public class SpringAppTestHelper {
                     ? new String[]{"cmd", "/c", "npm", "run", "build", "--", "--configuration=development"}
                     : new String[]{"npm", "run", "build", "--", "--configuration=development"};
 
-            int exit = new ProcessBuilder(cmd)
+            // Never inheritIO(): this JVM's native stdin/stdout is Failsafe's command channel, and a
+            // child process touching it fails the build with "std/in stream corrupted".
+            Process build = new ProcessBuilder(cmd)
                     .directory(clientDir)
-                    .inheritIO()
-                    .start()
-                    .waitFor();
+                    .redirectErrorStream(true)
+                    .start();
+            build.getOutputStream().close();
+            build.getInputStream().transferTo(System.out);
+            int exit = build.waitFor();
 
             if (exit != 0) throw new IllegalStateException("Angular dev build failed (exit " + exit + ")");
             System.out.println("[E2E] Angular dev bundle ready.");

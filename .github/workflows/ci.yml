@@ -56,6 +56,13 @@ jobs:
         run: npm ci
         working-directory: client
 
+      # The generator jar comes from Maven Central, which rate-limits shared runner IPs (HTTP 429).
+      - name: Cache openapi-generator jar
+        uses: actions/cache@v6
+        with:
+          path: client/node_modules/@openapitools/openapi-generator-cli/versions
+          key: openapi-generator-${{ hashFiles('client/openapitools.json') }}
+
       - name: Generate API client
         run: npm run generate
         working-directory: client
@@ -104,6 +111,12 @@ jobs:
       - name: Install client dependencies
         run: npm ci
         working-directory: client
+
+      - name: Cache openapi-generator jar
+        uses: actions/cache@v6
+        with:
+          path: client/node_modules/@openapitools/openapi-generator-cli/versions
+          key: openapi-generator-${{ hashFiles('client/openapitools.json') }}
 
       - name: Generate API client
         run: npm run generate

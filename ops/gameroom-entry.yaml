@@ -1,0 +1,19 @@
+# Qwixx's entry in the game room's list of games, installed by scripts/deploy.sh as
+# /opt/gameroom/games.d/qwixx.yaml. The game room (GWT_GameRoom) reads that folder again whenever a
+# file in it changes, so listing, moving or renaming the game needs no change to the game room.
+# The fields are those of an entry in the game room's games.yaml.
+id: qwixx
+# Only a fallback: the game room asks the game for its name in the player's language (/game-name).
+name: Qwixx
+# Where the game room calls the game itself: Tomcat directly, at the WAR's context path. Keep the
+# host "localhost": the game room's GameOptionsPresenter treats any other host as a public URL for
+# the settings iframe.
+baseUrl: http://localhost:8090/qwixx
+# Through nginx, so the game is only offered when its route works too.
+healthUrl: http://localhost:80/qwixx/
+# The Tomcat the WAR runs in, whose journal the admin logs page reads; deploy.sh fills it in.
+unit: "@TOMCAT_UNIT@"
+minPlayers: 1
+maxPlayers: 5
+# The game serves /settings?embed=1, shown in an iframe in the game room's options dialog.
+embeddedSettings: true

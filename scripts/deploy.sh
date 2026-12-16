@@ -97,19 +97,45 @@ done
 echo '❌ Qwixx did not come up in Tomcat. See $LOG_FILE and journalctl -u $TOMCAT.'
 exit 1"
 
+echo "🔀 Installing nginx route..."
+# The route is a file of its own in app-routes/, included from GameRoom's site, so GameRoom needs no
+# change for a game and its setup-pi.sh can't wipe it. A config nginx rejects puts the previous route
+# back. nginx also rejects the route while GameRoom's site still has a /qwixx/ block of its own: deploy
+# GameRoom's nginx.conf (setup-pi.sh) first.
+ROUTES_DIR=/etc/nginx/app-routes
+ROUTE_CONF=$ROUTES_DIR/qwixx.conf
+NGINX_SITE=/etc/nginx/sites-enabled/gameroom
+$SCP ops/nginx-route.conf "$TARGET:/home/ubuntu/qwixx-route.conf"
+$SSH "
+set -e
+if ! grep -q 'include $ROUTES_DIR/\*.conf;' $NGINX_SITE; then
+  echo '❌ $NGINX_SITE does not include $ROUTES_DIR/*.conf. Run GWT_GameRoom/setup-pi.sh first.'
+  exit 1
+fi
+sudo mkdir -p $ROUTES_DIR
+[ -f $ROUTE_CONF ] && sudo cp $ROUTE_CONF $ROUTE_CONF.prev
+sudo mv /home/ubuntu/qwixx-route.conf $ROUTE_CONF
+if ! sudo nginx -t; then
+  echo '❌ nginx rejected the Qwixx route — restoring the previous one. If GameRoom'\''s site still has a block of its own for this game, run GWT_GameRoom/setup-pi.sh first.'
+  if [ -f $ROUTE_CONF.prev ]; then sudo mv $ROUTE_CONF.prev $ROUTE_CONF; else sudo rm -f $ROUTE_CONF; fi
+  exit 1
+fi
+sudo rm -f $ROUTE_CONF.prev
+sudo systemctl reload nginx"
+
 echo "🧹 Retiring the standalone service..."
-# One-time migration. Only once nginx forwards /qwixx/ to Tomcat (GameRoom's nginx.conf); stopping
+# One-time migration. Only once nginx forwards /qwixx/ to Tomcat (the route above); stopping
 # it earlier would take the game offline.
 $SSH "
 if [ -f /etc/systemd/system/qwixx.service ]; then
-  if grep -q '127.0.0.1:8090/qwixx/' /etc/nginx/sites-enabled/gameroom; then
+  if grep -rqs '127.0.0.1:8090/qwixx/' /etc/nginx/sites-enabled/gameroom /etc/nginx/app-routes/; then
     sudo systemctl disable --now qwixx
     sudo rm /etc/systemd/system/qwixx.service /opt/qwixx/qwixx.jar
     sudo rm -rf /opt/qwixx/logs
     sudo systemctl daemon-reload
   else
     echo '⚠️  nginx still forwards /qwixx/ to the standalone service; leaving it running.'
-    echo '   Deploy the GameRoom nginx.conf, then run this script again to retire it.'
+    echo '   Run this script again once the route above is installed to retire it.'
   fi
 fi"
 

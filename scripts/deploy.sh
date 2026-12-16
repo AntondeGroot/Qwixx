@@ -123,6 +123,15 @@ fi
 sudo rm -f $ROUTE_CONF.prev
 sudo systemctl reload nginx"
 
+echo "🎲 Listing the game in the game room..."
+# The game room lists the games in /opt/gameroom/games.d, one file each, and reads the folder again
+# on its next request: no deploy or restart of the game room. Only now that the game answers through
+# its route, so the room never offers a game that isn't there. Written under a name the game room
+# ignores and then renamed, so it never reads half a file.
+GAMES_DIR=/opt/gameroom/games.d
+sed "s|@TOMCAT_UNIT@|$TOMCAT.service|" ops/gameroom-entry.yaml | $SSH "sudo mkdir -p $GAMES_DIR \
+  && sudo tee $GAMES_DIR/.qwixx.yaml.tmp > /dev/null && sudo mv $GAMES_DIR/.qwixx.yaml.tmp $GAMES_DIR/qwixx.yaml"
+
 echo "🧹 Retiring the standalone service..."
 # One-time migration. Only once nginx forwards /qwixx/ to Tomcat (the route above); stopping
 # it earlier would take the game offline.

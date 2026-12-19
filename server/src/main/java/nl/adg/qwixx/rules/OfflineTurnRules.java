@@ -62,7 +62,7 @@ public class OfflineTurnRules extends StandardTurnRules {
         }
 
         actions.add(new TakePunishmentAction(playerId));
-        return actions;
+        return List.copyOf(actions);
     }
 
     @Override

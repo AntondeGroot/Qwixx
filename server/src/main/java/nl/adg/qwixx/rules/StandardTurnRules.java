@@ -135,7 +135,7 @@ public class StandardTurnRules implements TurnRules {
         }
         actions.addAll(declareLockIntentActions(state, playerId, getMinCrossesRequired()));
         actions.add(new EndTurnAction(playerId));
-        return actions;
+        return List.copyOf(actions);
     }
 
     @Override
@@ -653,7 +653,7 @@ public class StandardTurnRules implements TurnRules {
                     playerId, rowIndex, cell.id(), DiceCombination.WHITE_WHITE))
                 .ifPresent(actions::add);
         }
-        return actions;
+        return List.copyOf(actions);
     }
 
     protected static boolean isLuckyCrossCell(@Nullable Cell cell) {

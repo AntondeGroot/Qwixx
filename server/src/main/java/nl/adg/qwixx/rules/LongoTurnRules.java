@@ -78,7 +78,7 @@ public class LongoTurnRules extends StandardTurnRules {
                     .filter(bonus -> !existing.contains(bonus))
                     .ifPresent(actions::add);
         }
-        return actions;
+        return List.copyOf(actions);
     }
 
     // An open coloured number row (still lockable) — a candidate for receiving the bonus cell.

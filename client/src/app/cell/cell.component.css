@@ -93,10 +93,8 @@
   border-width: 5px;
 }
 
-/* Connected-cell ring — a solid ring at the cell edge. Used by Connected A (both linked cells) and
-   Connected B (the source cell AND the diagonal target cell), so both ends look identical. */
-.cell.auto-cross::before,
-.cell.auto-cross-target::before {
+/* Connected-cell ring — a solid ring at the cell edge. Both ends of a connected-rows link carry it. */
+.cell.auto-cross::before {
   content: '';
   position: absolute;
   inset: -1px;

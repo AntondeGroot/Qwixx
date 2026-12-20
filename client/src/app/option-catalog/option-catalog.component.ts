@@ -1,7 +1,6 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { map } from 'rxjs';
 import { SheetLayout } from '../../generated/model/models';
-import { connectorTargetIds } from '../connector-overlay/connector-links.util';
 import { ConnectorOverlayComponent } from '../connector-overlay/connector-overlay.component';
 import { RowComponent } from '../row/row.component';
 import { VariantCatalogService } from '../services/variant-catalog.service';
@@ -11,8 +10,6 @@ interface CatalogItem {
   layout: SheetLayout;
   doubleVariant: 'A' | 'B' | null;
   bonusNumbers: number[];
-  // Connected B target cells that get the dotted ring (a CSS pseudo on the cell), same as the board.
-  targetIds: Set<string>;
 }
 
 /**
@@ -47,7 +44,6 @@ export class OptionCatalogComponent implements OnInit {
       layout,
       doubleVariant: this.doubleVariantFor(key),
       bonusNumbers: layout.bonusNumbers ?? [],
-      targetIds: connectorTargetIds(layout),
     };
   }
 

@@ -31,8 +31,6 @@
     "extraRowDescription": "Legg til en bonusrad som danner en bølge over de fire radene.",
     "connectedCells": "Forbundne rader",
     "connectedCellsDescription": "Kobler ruter mellom rader: å krysse én rute krysser automatisk den andre ruten også.",
-    "connectedDiagonal": "Forbundne B",
-    "connectedDiagonalDescription": "Enveis diagonale koblinger: å krysse en rute krysser også ruten diagonalt under.",
     "seeOtherCards": "Se andres kort",
     "seeOtherCardsDescription": "Viser en miniatyr av de andre spillernes fremgang.",
     "doubleA": "Dobbel A",

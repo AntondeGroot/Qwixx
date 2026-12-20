@@ -33,7 +33,6 @@ import { ConnectorOverlayComponent } from '../connector-overlay/connector-overla
 import { DiceComponent } from '../dice/dice.component';
 import { PlayerListComponent } from '../player-list/player-list.component';
 import { SilverMarkComponent } from '../silver-mark/silver-mark.component';
-import { connectorTargetIds } from '../connector-overlay/connector-links.util';
 import { bonusKindOf, computeBonusBProgress } from '../row/bonus-b.util';
 import { RowComponent } from '../row/row.component';
 import { NoticeRequest, RowClosureModalService } from '../services/row-closure-modal.service';
@@ -849,14 +848,6 @@ export class BoardComponent implements OnInit, AfterViewInit, OnDestroy {
   layoutFor(pid: string): SheetLayout | null {
     return this.gameState()?.sheetLayouts?.[pid] ?? null;
   }
-
-  // Ids of the cells a Connected B (one-way) arrow points at — they get the dotted target ring via a
-  // CSS pseudo-element on the cell itself, so it always sits exactly on the cell in every view. The
-  // arrow lines themselves are drawn by ConnectorOverlayComponent, which measures them from the DOM.
-  autoCrossTargetCellIds = computed((): Set<string> => {
-    const layout = this.layoutFor(this.playerId());
-    return layout ? connectorTargetIds(layout) : new Set<string>();
-  });
 
   rowStateFor(pid: string, rowId: string): RowState | null {
     return this.gameState()?.sheetProgress?.[pid]?.rowStates?.[rowId] ?? null;

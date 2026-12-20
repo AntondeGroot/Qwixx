@@ -18,12 +18,10 @@ interface MeasuredLink {
   y1: number;
   x2: number;
   y2: number;
-  oneWay: boolean;
 }
 
 /**
- * One SVG overlay that draws every auto-cross connector for a sheet: Connected A "column" lines
- * (two-way) and Connected B arrows (one-way). It lives inside the `.sheet` element as a sibling of
+ * One SVG overlay that draws every auto-cross connector for a sheet as a column line. It lives inside the `.sheet` element as a sibling of
  * the rows, and measures each line from the real cell rectangles, so the same component works
  * anywhere a sheet of `<app-row>`s is rendered (the live board and the docs option-catalog preview).
  *
@@ -107,7 +105,6 @@ export class ConnectorOverlayComponent implements AfterViewInit, OnDestroy {
           y1: aIsUpper ? pa.top + a.offsetHeight + 4 : pa.top - 4,
           x2: pb.left + b.offsetWidth / 2,
           y2: aIsUpper ? pb.top - 4 : pb.top + b.offsetHeight + 4,
-          oneWay: link.oneWay,
         });
       }
     }

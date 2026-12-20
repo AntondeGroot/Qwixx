@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "qwixx",
+      "include-component-in-tag": false,
+      "release-as": "2.0.0",
+      "extra-files": [
+        "server/pom.xml",
+        { "type": "json", "path": "client/package.json", "jsonpath": "$.version" },
+        { "type": "json", "path": "client/package-lock.json", "jsonpath": "$.version" },
+        { "type": "json", "path": "client/package-lock.json", "jsonpath": "$.packages[''].version" }
+      ]
+    }
+  }
+}

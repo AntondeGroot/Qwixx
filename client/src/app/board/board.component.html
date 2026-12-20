@@ -67,7 +67,6 @@
                 [bonusBProgress]="bonusBProgress()"
                 [closed]="isRowClosed(row.id)"
                 [clickableCellIds]="isOffline() ? offlineClickableCellIds(playerId()) : visibleClickableCellIds()"
-                [autoCrossTargetCellIds]="autoCrossTargetCellIds()"
                 [showClickableCellIds]="isOffline() ? emptySet : null"
                 [whiteWhiteClickableCellIds]="isOffline() ? emptySet : whiteWhiteClickableCellIds()"
                 [pendingCellIds]="pendingCellIds()"
@@ -82,7 +81,7 @@
                 (lockClicked)="onLockClicked(row.id, playerId())"
               />
             }
-            <!-- Connected A column lines + Connected B arrows: one overlay above all rows, measured
+            <!-- Connected-rows column lines: one overlay above all rows, measured
                  from the real cell rects (see ConnectorOverlayComponent). -->
             <app-connector-overlay [layout]="layout" />
             @if (hasLuckyCross() && !hasLuckyNumberRow()) {

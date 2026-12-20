@@ -21,7 +21,6 @@ public class GameOptionCatalog {
     private static final String BOT_STRATEGY = "botStrategy";
     private static final String CARD_MODE = "cardMode";
     private static final String CONNECTED_CELLS = "connectedCells";
-    private static final String CONNECTED_DIAGONAL = "connectedDiagonal";
     private static final String EXTRA_ROW = "extraRow";
     private static final String GAME_MODE = "gameMode";
     private static final String BIG_POINTS   = "bigPoints";
@@ -55,9 +54,7 @@ public class GameOptionCatalog {
             boolOption(EXTRA_ROW)
                     .withIncompatibleWith(List.of(BONUS_A, BONUS_B)),
             boolOption(CONNECTED_CELLS)
-                    .withIncompatibleWith(List.of(CONNECTED_DIAGONAL, DOUBLE_A, DOUBLE_B, BONUS_A, BONUS_B)),
-            boolOption(CONNECTED_DIAGONAL)
-                    .withIncompatibleWith(List.of(CONNECTED_CELLS, DOUBLE_A, DOUBLE_B, BONUS_A, BONUS_B)),
+                    .withIncompatibleWith(List.of(DOUBLE_A, DOUBLE_B, BONUS_A, BONUS_B)),
             boolOption(SEE_OTHER_CARDS, true)
                     .withCategory(OptionCategory.GENERAL),
             boolOption(X_CHANGE),
@@ -65,13 +62,13 @@ public class GameOptionCatalog {
             boolOption(LUCKY_CROSS)
                     .withIncompatibleWith(List.of(BIG_POINTS, DOUBLE_A, DOUBLE_B, BONUS_A, BONUS_B, MIXED_COLORS)),
             boolOption(DOUBLE_A)
-                    .withIncompatibleWith(List.of(DOUBLE_B, BIG_POINTS, LUCKY_CROSS, CONNECTED_CELLS, CONNECTED_DIAGONAL, BONUS_A, BONUS_B)),
+                    .withIncompatibleWith(List.of(DOUBLE_B, BIG_POINTS, LUCKY_CROSS, CONNECTED_CELLS, BONUS_A, BONUS_B)),
             boolOption(DOUBLE_B)
-                    .withIncompatibleWith(List.of(DOUBLE_A, BIG_POINTS, LUCKY_CROSS, CONNECTED_CELLS, CONNECTED_DIAGONAL, BONUS_A, BONUS_B)),
+                    .withIncompatibleWith(List.of(DOUBLE_A, BIG_POINTS, LUCKY_CROSS, CONNECTED_CELLS, BONUS_A, BONUS_B)),
             boolOption(BONUS_A)
-                    .withIncompatibleWith(List.of(BIG_POINTS, DOUBLE_A, DOUBLE_B, CONNECTED_CELLS, CONNECTED_DIAGONAL, LUCKY_CROSS, EXTRA_ROW, RANDOM_ORDER, BONUS_B)),
+                    .withIncompatibleWith(List.of(BIG_POINTS, DOUBLE_A, DOUBLE_B, CONNECTED_CELLS, LUCKY_CROSS, EXTRA_ROW, RANDOM_ORDER, BONUS_B)),
             boolOption(BONUS_B)
-                    .withIncompatibleWith(List.of(BIG_POINTS, DOUBLE_A, DOUBLE_B, CONNECTED_CELLS, CONNECTED_DIAGONAL, LUCKY_CROSS, EXTRA_ROW, RANDOM_ORDER, BONUS_A)),
+                    .withIncompatibleWith(List.of(BIG_POINTS, DOUBLE_A, DOUBLE_B, CONNECTED_CELLS, LUCKY_CROSS, EXTRA_ROW, RANDOM_ORDER, BONUS_A)),
             intOption(BOT_COUNT, "0", 0, 3).withCategory(OptionCategory.GENERAL),
             enumOption(BOT_STRATEGY, BotStrategy.BALANCED).withCategory(OptionCategory.GENERAL)
         );
@@ -87,7 +84,6 @@ public class GameOptionCatalog {
         map.put(RANDOM_ORDER,    s.randomOrder());
         map.put(EXTRA_ROW,       s.extraRow());
         map.put(CONNECTED_CELLS, s.connectedCells());
-        map.put(CONNECTED_DIAGONAL, s.connectedDiagonal());
         map.put(SEE_OTHER_CARDS, s.seeOtherCards());
         map.put(X_CHANGE,        s.xChange());
         map.put(LUCKY_NUMBER,    s.luckyNumber());
@@ -114,7 +110,6 @@ public class GameOptionCatalog {
                 case RANDOM_ORDER    -> builder.randomOrder(bool(entry.getValue()));
                 case EXTRA_ROW       -> builder.extraRow(bool(entry.getValue()));
                 case CONNECTED_CELLS -> builder.connectedCells(bool(entry.getValue()));
-                case CONNECTED_DIAGONAL -> builder.connectedDiagonal(bool(entry.getValue()));
                 case SEE_OTHER_CARDS -> builder.seeOtherCards(bool(entry.getValue()));
                 case X_CHANGE        -> builder.xChange(bool(entry.getValue()));
                 case LUCKY_NUMBER    -> builder.luckyNumber(bool(entry.getValue()));

@@ -1,4 +1,4 @@
-/* Full-sheet overlay drawn above every row (Connected A column lines + Connected B arrows).
+/* Full-sheet overlay drawn above every row (connected-rows column lines).
    Non-interactive; authored px coordinates scale with the sheet's own zoom. */
 :host {
   position: absolute;
@@ -17,17 +17,9 @@
   pointer-events: none;
 }
 
-/* Connected A (two-way) is the default: a dashed grey column line, matching the previous rendering. */
+/* A dashed grey column line between the two linked cells. */
 .connector-overlay line {
   stroke: rgba(0, 0, 0, 0.5);
   stroke-width: 3;
   stroke-dasharray: 5 5;
-}
-
-/* Connected B (one-way): a solid dark arrow from source to target. */
-.connector-overlay line.one-way {
-  stroke: rgb(20, 20, 20);
-  stroke-width: 2.75;
-  stroke-dasharray: none;
-  stroke-linecap: round;
 }

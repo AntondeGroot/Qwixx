@@ -31,8 +31,6 @@
     "extraRowDescription": "Add a bonus row that forms a wave across the four rows.",
     "connectedCells": "Connected rows",
     "connectedCellsDescription": "Links cells between rows: crossing one cell automatically crosses the other cell too.",
-    "connectedDiagonal": "Connected B",
-    "connectedDiagonalDescription": "One-way diagonal links: crossing a cell also crosses the cell diagonally below it.",
     "seeOtherCards": "See other players' cards",
     "seeOtherCardsDescription": "Shows a miniature of the other players' progress.",
     "doubleA": "Double A",

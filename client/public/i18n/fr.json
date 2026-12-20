@@ -31,8 +31,6 @@
     "extraRowDescription": "Ajoute une rangée bonus qui forme une vague sur les quatre rangées.",
     "connectedCells": "Rangées connectées",
     "connectedCellsDescription": "Relie les cases entre les rangées : cocher une case coche automatiquement l'autre case aussi.",
-    "connectedDiagonal": "Connectées B",
-    "connectedDiagonalDescription": "Liens diagonaux à sens unique : cocher une case coche aussi la case en diagonale en dessous.",
     "seeOtherCards": "Voir les cartes des autres",
     "seeOtherCardsDescription": "Affiche une miniature de la progression des autres joueurs.",
     "doubleA": "Double A",

@@ -5,11 +5,11 @@ import { ConnectorOverlayComponent } from './connector-overlay.component';
 const auto = (target: string) => ({ type: CellTag.TypeEnum.AUTO_CROSS, target });
 
 describe('ConnectorOverlayComponent', () => {
-  it('measures a one-way link from the upper cell bottom-edge to the lower cell top-edge (into the gap)', () => {
+  it('measures a link from the upper cell bottom-edge to the lower cell top-edge (into the gap)', () => {
     const layout = {
       rows: [
         { id: 'r0', cells: [{ id: 'src', position: 3, color: 'RED', tags: [auto('tgt')] }] },
-        { id: 'r1', cells: [{ id: 'tgt', position: 3, color: 'YELLOW', tags: [] }] },
+        { id: 'r1', cells: [{ id: 'tgt', position: 3, color: 'YELLOW', tags: [auto('src')] }] },
       ],
     } as unknown as SheetLayout;
 
@@ -36,7 +36,7 @@ describe('ConnectorOverlayComponent', () => {
     (component as unknown as { measure: () => void }).measure();
 
     // src centre (82,62) → bottom edge 84, +4 into gap → 88; tgt centre (82,122) → top edge 100, −4 → 96.
-    expect(component.measured()).toEqual([{ x1: 82, y1: 88, x2: 82, y2: 96, oneWay: true }]);
+    expect(component.measured()).toEqual([{ x1: 82, y1: 88, x2: 82, y2: 96 }]);
     expect(host.getAttribute('data-measured')).toBe('true');
   });
 });

@@ -31,8 +31,6 @@
     "extraRowDescription": "Aggiunge una riga bonus che forma un'onda sulle quattro righe.",
     "connectedCells": "Righe collegate",
     "connectedCellsDescription": "Collega le caselle tra le righe: segnare una casella segna automaticamente anche l'altra casella.",
-    "connectedDiagonal": "Collegate B",
-    "connectedDiagonalDescription": "Collegamenti diagonali a senso unico: segnare una casella segna anche la casella in diagonale sotto.",
     "seeOtherCards": "Vedi le carte degli altri",
     "seeOtherCardsDescription": "Mostra una miniatura dei progressi degli altri giocatori.",
     "doubleA": "Doppio A",

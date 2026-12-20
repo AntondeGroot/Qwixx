@@ -9,7 +9,6 @@ public class GameSettings {
     private final BaseVariant  base;
     private final boolean      randomOrder;
     private final boolean      connectedCells;
-    private final boolean      connectedDiagonal;
     private final boolean      extraRow;
     private final boolean      bigPoints;
     private final boolean      xChange;
@@ -33,7 +32,6 @@ public class GameSettings {
         this.base        = builder.base;
         this.randomOrder = builder.randomOrder;
         this.connectedCells = builder.connectedCells;
-        this.connectedDiagonal = builder.connectedDiagonal;
         this.extraRow    = builder.extraRow;
         this.bigPoints   = builder.bigPoints;
         this.xChange     = builder.xChange;
@@ -55,7 +53,6 @@ public class GameSettings {
     public BaseVariant     base()           { return base; }
     public boolean         randomOrder()    { return randomOrder; }
     public boolean         connectedCells() { return connectedCells; }
-    public boolean         connectedDiagonal() { return connectedDiagonal; }
     public boolean         extraRow()       { return extraRow; }
     public boolean         bigPoints()      { return bigPoints; }
     public boolean         xChange()        { return xChange; }
@@ -85,7 +82,6 @@ public class GameSettings {
         private BaseVariant    base = BaseVariant.STANDARD;
         private boolean        randomOrder;
         private boolean        connectedCells;
-        private boolean        connectedDiagonal;
         private boolean        extraRow;
         private boolean        bigPoints;
         private boolean        xChange;
@@ -106,7 +102,6 @@ public class GameSettings {
         public Builder base(BaseVariant base)              { this.base = base; return this; }
         public Builder randomOrder(boolean v)              { this.randomOrder = v; return this; }
         public Builder connectedCells(boolean v)           { this.connectedCells = v; return this; }
-        public Builder connectedDiagonal(boolean v)        { this.connectedDiagonal = v; return this; }
         public Builder extraRow(boolean v)                 { this.extraRow = v; return this; }
         public Builder bigPoints(boolean v)                { this.bigPoints = v; return this; }
         public Builder xChange(boolean v)                  { this.xChange = v; return this; }
@@ -146,22 +141,17 @@ public class GameSettings {
                     "— which would duplicate number+colour pairs. (extraRow is fine: the wave is laid " +
                     "over the already-coloured rows.)");
             }
-            if (connectedCells && connectedDiagonal) {
-                throw new IllegalArgumentException(
-                    "connectedCells and connectedDiagonal cannot be combined: they are alternative " +
-                    "connection layouts (straight vs one-way diagonal)");
-            }
-            if ((doubleA || doubleB) && (bigPoints || luckyCross || connectedCells || connectedDiagonal)) {
+            if ((doubleA || doubleB) && (bigPoints || luckyCross || connectedCells)) {
                 throw new IllegalArgumentException(
                     "the double variants cannot be combined with bigPoints, luckyCross or connected cells: " +
                     "each restructures the coloured rows in an incompatible way");
             }
-            if (bonusB && (bigPoints || doubleA || doubleB || connectedCells || connectedDiagonal || luckyCross || extraRow || randomOrder || bonusA)) {
+            if (bonusB && (bigPoints || doubleA || doubleB || connectedCells || luckyCross || extraRow || randomOrder || bonusA)) {
                 throw new IllegalArgumentException(
                     "bonusB cannot be combined with bigPoints, doubleA/doubleB, connected cells, luckyCross, " +
                     "extraRow, randomOrder or bonusA: the bonus boxes rely on the standard row layout");
             }
-            if (bonusA && (bigPoints || doubleA || doubleB || connectedCells || connectedDiagonal || luckyCross || extraRow || randomOrder)) {
+            if (bonusA && (bigPoints || doubleA || doubleB || connectedCells || luckyCross || extraRow || randomOrder)) {
                 throw new IllegalArgumentException(
                     "bonusA cannot be combined with bigPoints, doubleA/doubleB, connected cells, luckyCross, " +
                     "extraRow or randomOrder: bonus boxes sit at fixed numbers and rely on the standard row layout");

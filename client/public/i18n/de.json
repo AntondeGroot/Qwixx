@@ -31,8 +31,6 @@
     "extraRowDescription": "Füge eine Bonusreihe hinzu, die eine Welle über die vier Reihen bildet.",
     "connectedCells": "Verbundene Reihen",
     "connectedCellsDescription": "Verbindet Felder zwischen Reihen: das Ankreuzen eines Feldes kreuzt automatisch auch das andere Feld an.",
-    "connectedDiagonal": "Verbundene B",
-    "connectedDiagonalDescription": "Einweg-Diagonalverbindungen: das Ankreuzen eines Feldes kreuzt auch das Feld diagonal darunter an.",
     "seeOtherCards": "Karten der anderen sehen",
     "seeOtherCardsDescription": "Zeigt eine Miniatur des Fortschritts der anderen Spieler.",
     "doubleA": "Doppel A",

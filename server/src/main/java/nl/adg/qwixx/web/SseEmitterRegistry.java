@@ -28,8 +28,8 @@ public class SseEmitterRegistry {
     private final Map<String, CopyOnWriteArrayList<SseEmitter>> sessions = new ConcurrentHashMap<>();
 
     /**
-     * One single-thread sender per session. Callers map the state to a DTO on their own thread (under
-     * the game lock, so the snapshot is consistent) and hand off the actual socket write here, so a
+     * One single-thread sender per session. The state is mapped to a DTO on the caller's thread (under
+     * the game lock, so the snapshot is consistent) and handed off the actual socket write here, so a
      * slow client can never stall game logic. Single-threaded per session keeps each client's frames
      * in order; the client also de-dupes by {@code GameState.version} as a safety net.
      */
@@ -44,9 +44,9 @@ public class SseEmitterRegistry {
         return emitter;
     }
 
-    /** Convenience overload — maps the domain state to DTO and emits to all subscribers. */
+    /** Convenience overload — maps the domain state to DTO, under the game lock, and emits to all subscribers. */
     public void emit(String sessionId, GameState state, GameSession session) {
-        emit(sessionId, GameStateMapper.toDto(state, session));
+        emit(sessionId, session.underLock(() -> GameStateMapper.toDto(state, session)));
     }
 
     /** Emits any serialisable object (e.g. LobbyState) to all subscribers of the given key. */

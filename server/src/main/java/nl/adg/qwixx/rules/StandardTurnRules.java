@@ -256,6 +256,8 @@ public class StandardTurnRules implements TurnRules {
 
     private void applyRegularCross(GameState state, TurnState turn, UUID playerId,
                                    CrossCellAction action, boolean isActive) {
+        // Checked before the cell is crossed: a refused move must leave the sheet untouched.
+        if (isActive) requireDiceUnused(turn.activeTurnState(), action.combination());
         Map<Integer, Set<String>> crossed = crossCellWithAutoTags(state, playerId, action.rowIndex(), action.cellId());
         if (turn.xChangeEffectiveWW().containsKey(playerId)) {
             mergeWithPreviousXChangeCross(turn.undoBuffer().get(playerId), crossed);
@@ -293,16 +295,20 @@ public class StandardTurnRules implements TurnRules {
             throw new IllegalMoveException("passive player already made a white+white cross this turn");
     }
 
-    private void recordActiveDiceUsage(ActiveTurnState activePlayer, DiceCombination combination) {
+    private static void requireDiceUnused(ActiveTurnState activePlayer, DiceCombination combination) {
+        boolean isWhiteWhite = combination == DiceCombination.WHITE_WHITE;
+        if (activePlayer.colorDieUsed())
+            throw new IllegalMoveException(isWhiteWhite
+                    ? "white+white is not allowed after the color die has been used"
+                    : "color die already used this turn");
+        if (isWhiteWhite && activePlayer.whiteWhiteUsed())
+            throw new IllegalMoveException("white+white already used this turn");
+    }
+
+    private static void recordActiveDiceUsage(ActiveTurnState activePlayer, DiceCombination combination) {
         if (combination == DiceCombination.WHITE_WHITE) {
-            if (activePlayer.colorDieUsed())
-                throw new IllegalMoveException("white+white is not allowed after the color die has been used");
-            if (activePlayer.whiteWhiteUsed())
-                throw new IllegalMoveException("white+white already used this turn");
             activePlayer.setWhiteWhiteUsed();
         } else {
-            if (activePlayer.colorDieUsed())
-                throw new IllegalMoveException("color die already used this turn");
             activePlayer.setColorDieUsed();
         }
     }

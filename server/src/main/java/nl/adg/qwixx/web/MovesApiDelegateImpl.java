@@ -50,17 +50,22 @@ public class MovesApiDelegateImpl implements MovesApiDelegate {
         UUID pid = parsePlayerId(playerId);
         GameAction action = toAction(pid, req, session);
 
-        Map<Integer, UUID> closedBefore = new HashMap<>(
-                session.currentState().boardState().closedRows());
-
         // Apply the human's move and return at once — the response describes only this move's outcome.
         // Any subsequent bot turns are paced asynchronously (see BotTurnDriver) and delivered over SSE,
         // so the click is never blocked behind bot pacing.
-        GameState newState = session.applyPlayerAction(action);
-        sseRegistry.emit(sessionId, newState, session);
+        MoveResponseDto response = session.underLock(() -> applyAndDescribe(sessionId, session, action));
         botDriver.ensureDriving(sessionId, session,
                 intermediate -> sseRegistry.emit(sessionId, intermediate, session),
                 () -> gameFinishedNotifier.checkAndNotify(sessionId, session), null);
+        return ResponseEntity.ok(response);
+    }
+
+    // Runs under the game lock: another player's move must not change the state while it is read.
+    private MoveResponseDto applyAndDescribe(String sessionId, GameSession session, GameAction action) {
+        Map<Integer, UUID> closedBefore = new HashMap<>(
+                session.currentState().boardState().closedRows());
+        GameState newState = session.applyPlayerAction(action);
+        sseRegistry.emit(sessionId, newState, session);
 
         MoveResultDto result = newState.gameOver() ? MoveResultDto.GAME_OVER : MoveResultDto.ACCEPTED;
 
@@ -76,8 +81,7 @@ public class MovesApiDelegateImpl implements MovesApiDelegate {
                 .ifPresent(e -> response
                         .lockClosed(true)
                         .lockedRowId(e.getKey().toString()));
-
-        return ResponseEntity.ok(response);
+        return response;
     }
 
     private GameAction toAction(UUID pid, MoveRequestDto req, GameSession session) {

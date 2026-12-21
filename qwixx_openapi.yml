@@ -197,7 +197,7 @@ paths:
         '404':
           description: Game not found
         '409':
-          description: Game already started; no more players can join
+          description: Game already started or full, or this player is already in it
 
   /games/{sessionId}/players/{playerId}:
     delete:

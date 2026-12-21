@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import nl.adg.qwixx.game.GameRegistry;
 import nl.adg.qwixx.game.GameSession;
 import nl.adg.qwixx.game.exception.SessionNotFoundException;
+import nl.adg.qwixx.generated.model.GameStateDto;
 import nl.adg.qwixx.state.GameState;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -28,12 +29,13 @@ class SseController {
         SseEmitter emitter = registry.subscribe(sessionId);
 
         // Push current state immediately so the client has it without waiting for the next action.
-        GameState state = session.currentState();
-        if (state != null) {
+        GameStateDto current = session.underLock(() -> {
+            GameState state = session.currentState();
+            return state != null ? GameStateMapper.toDto(state, session) : null;
+        });
+        if (current != null) {
             try {
-                emitter.send(SseEmitter.event()
-                        .data(GameStateMapper.toDto(state, session),
-                              MediaType.APPLICATION_JSON));
+                emitter.send(SseEmitter.event().data(current, MediaType.APPLICATION_JSON));
             } catch (Exception e) {
                 emitter.completeWithError(e);
             }

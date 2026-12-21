@@ -15,6 +15,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import java.util.logging.Logger;
 import nl.adg.qwixx.action.GameAction;
 import nl.adg.qwixx.action.RollAction;
@@ -22,6 +23,7 @@ import nl.adg.qwixx.bot.BotDecider;
 import nl.adg.qwixx.bot.BotProfile;
 import nl.adg.qwixx.data.Die;
 import nl.adg.qwixx.data.Row;
+import nl.adg.qwixx.game.exception.PlayerAlreadyInGameException;
 import nl.adg.qwixx.game.factory.ConfigurableGameStyleFactory;
 import nl.adg.qwixx.game.factory.GameStyleFactory;
 import nl.adg.qwixx.game.options.GameMode;
@@ -84,9 +86,27 @@ public class GameSession {
     public synchronized void addPlayer(Player player) {
         if (status != SessionStatus.WAITING)
             throw new IllegalStateException("cannot add players after game has started");
+        if (players.stream().anyMatch(seated -> seated.id().equals(player.id())))
+            throw new PlayerAlreadyInGameException(player.id());
         if (players.size() >= maxPlayers)
             throw new IllegalStateException("session is full");
         players.add(player);
+        leftPlayerIds.remove(player.id()); // back after leaving a waiting game: they can leave again
+    }
+
+    /**
+     * The player leaves. During play they keep their seat but are marked as gone, and the game ends
+     * once every human has gone; before or after play they give up their seat. Leaving again changes
+     * nothing, so a double-clicked leave is answered like the first.
+     */
+    public synchronized void leave(UUID playerId) {
+        if (leftPlayerIds.contains(playerId)) return;
+        if (status == SessionStatus.IN_PROGRESS) {
+            exitGame(playerId);
+        } else {
+            removePlayer(playerId);
+            leftPlayerIds.add(playerId);
+        }
     }
 
     public synchronized void removePlayer(UUID playerId) {
@@ -224,6 +244,15 @@ public class GameSession {
 
     public synchronized GameState currentState() {
         return state;
+    }
+
+    /**
+     * Runs {@code work} while holding this game's lock, so no move can change the state halfway. A
+     * state is mutable: anything that reads it after a call such as {@link #currentState} returns,
+     * like turning it into a response, must do so in here.
+     */
+    public synchronized <T> T underLock(Supplier<T> work) {
+        return work.get();
     }
 
     public synchronized ScoreCard getScore(UUID playerId) {

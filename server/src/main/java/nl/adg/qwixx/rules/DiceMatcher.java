@@ -39,6 +39,7 @@ final class DiceMatcher {
 
     @Nullable
     DiceCombination combinationFor(Row row, Cell cell) {
+        if (colorDieUsed()) return null; // using the color die also forfeits white+white
         CellTag.XChange xChange = CellCrosser.findXChangeTag(cell);
         if (xChange != null) return xChangeCombination(xChange);
         return row.isBonusRow() ? bonusRowCombination(cell) : colourRowCombination(cell);
@@ -47,15 +48,13 @@ final class DiceMatcher {
     // X-Change cells respond only to a white+white sum matching either value in the pair, once per turn.
     @Nullable
     private DiceCombination xChangeCombination(CellTag.XChange xChange) {
-        // White+white is spent, or forfeited once the color die is used: nothing left to exchange.
-        if (exchangedWhiteSum != null || whiteWhiteUsed() || colorDieUsed()) return null;
+        if (exchangedWhiteSum != null || whiteWhiteUsed()) return null; // nothing left to exchange
         int whiteSum = rolledWhiteSum();
         return whiteSum == xChange.a() || whiteSum == xChange.b() ? DiceCombination.WHITE_WHITE : null;
     }
 
     @Nullable
     private DiceCombination colourRowCombination(Cell cell) {
-        if (colorDieUsed()) return null; // using the color die also forfeits white+white
         int whiteSum = exchangedWhiteSum != null ? exchangedWhiteSum : rolledWhiteSum();
         if (!whiteWhiteUsed() && hasValue(cell, whiteSum)) return DiceCombination.WHITE_WHITE;
         return isActive() && matchesColorDie(cell, cell.color()) ? DiceCombination.WHITE_COLOR : null;
@@ -65,7 +64,7 @@ final class DiceMatcher {
     @Nullable
     private DiceCombination bonusRowCombination(Cell cell) {
         if (!whiteWhiteUsed() && hasValue(cell, rolledWhiteSum())) return DiceCombination.WHITE_WHITE;
-        return isActive() && !colorDieUsed() && matchesNeighbourColorDie(cell) ? DiceCombination.WHITE_COLOR : null;
+        return isActive() && matchesNeighbourColorDie(cell) ? DiceCombination.WHITE_COLOR : null;
     }
 
     private boolean matchesNeighbourColorDie(Cell cell) {

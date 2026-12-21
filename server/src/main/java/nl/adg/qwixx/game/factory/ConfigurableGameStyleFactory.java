@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -68,77 +67,67 @@ public class ConfigurableGameStyleFactory implements GameStyleFactory {
 
     @Override
     public Map<UUID, List<Row>> buildRows(List<UUID> players) {
+        List<Row> sharedRows = sharedTrailingRows();
         Map<UUID, List<Row>> result = new HashMap<>();
-
-        if (settings.bigPoints()) {
-            // Big Points: two bonus rows interleaved between RED-YELLOW and GREEN-BLUE.
-            // Bonus rows are shared (no per-player randomisation needed for them).
-            // The four coloured rows follow the normal per-player/shared logic.
-            boolean perPlayer = settings.cardMode() == CardMode.DIFFERENT_CARDS || settings.extraRow();
-            for (UUID player : players) {
-                List<Row> colored = perPlayer ? buildStandardRows() : null;
-                if (colored == null && result.isEmpty()) colored = buildStandardRows();
-                if (colored == null) colored = buildStandardRows(); // each player gets own copy
-                if (settings.randomOrder()) shuffleDisplayValues(colored);
-                if (settings.extraRow()) applyExtraRow(colored);
-                if (settings.connectedCells()) applyConnectedCells(colored);
-                result.put(player, interleaveWithBonusRows(colored));
-            }
+        if (eachPlayerGetsOwnCard()) {
+            for (UUID player : players) result.put(player, withTrailingRows(buildCard(true), sharedRows));
         } else {
-            // extraRow is always per-player (each player gets an independently drawn bounce offset)
-            boolean perPlayer = settings.cardMode() == CardMode.DIFFERENT_CARDS || settings.extraRow();
-            if (!perPlayer) {
-                List<Row> shared = settings.luckyCross()
-                        ? buildStandardRowsWithLuckyCross(0)
-                        : settings.mixedColors()
-                        ? buildMixedColorRows()
-                        : buildStandardRows();
-                if (settings.randomOrder()) shuffleDisplayValues(shared);
-                if (settings.connectedCells()) applyConnectedCells(shared);
-                applyDoubleVariants(shared);
-                if (settings.bonusA()) { applyBonusBoxes(shared); shared.add(buildBonusBar(false)); }
-                if (settings.bonusB()) { applyBonusBBoxes(shared, IDENTITY_SLOTS); shared.add(buildBonusBStrip()); }
-                if (settings.xChange()) shared.add(buildXChangeRow());
-                if (settings.luckyNumber()) shared.add(buildLuckyRow());
-                for (UUID player : players) result.put(player, shared);
-                return result;
-            } else {
-                int[] gaps = luckyCrossGaps();
-                for (UUID player : players) {
-                    List<Row> playerRows;
-                    if (settings.luckyCross()) {
-                        playerRows = buildStandardRowsWithLuckyCross(random.nextInt(gaps.length));
-                    } else if (settings.mixedColors()) {
-                        playerRows = buildMixedColorRows(); // each player gets an independent colour scramble
-                    } else {
-                        playerRows = buildStandardRows();
-                    }
-                    if (settings.randomOrder()) shuffleDisplayValues(playerRows);
-                    if (settings.extraRow()) applyExtraRow(playerRows);
-                    if (settings.connectedCells()) applyConnectedCells(playerRows);
-                    applyDoubleVariants(playerRows);
-                    if (settings.bonusA()) { applyBonusBoxes(playerRows); playerRows.add(buildBonusBar(true)); }
-                    // Bonus B unique cards: keep the standard row colours (so row index ≡ lock colour and
-                    // closures stay correct) and instead give each player a different row→bonus mapping.
-                    if (settings.bonusB()) { applyBonusBBoxes(playerRows, randomSlotPermutation()); playerRows.add(buildBonusBStrip()); }
-                    result.put(player, playerRows);
-                }
-            }
+            List<Row> card = withTrailingRows(buildCard(false), sharedRows);
+            for (UUID player : players) result.put(player, card);
         }
-
-        if (settings.xChange()) {
-            // X-Change row is appended after all per-player rows are built.
-            Row xChangeRow = buildXChangeRow();
-            for (UUID player : players) Objects.requireNonNull(result.get(player)).add(xChangeRow);
-        }
-
-        if (settings.luckyNumber()) {
-            // Lucky Number row is shared and appended last.
-            Row luckyRow = buildLuckyRow();
-            for (UUID player : players) Objects.requireNonNull(result.get(player)).add(luckyRow);
-        }
-
         return result;
+    }
+
+    // extraRow is always per-player (each player gets an independently drawn bounce offset). Big
+    // Points always builds a separate card per player too.
+    private boolean eachPlayerGetsOwnCard() {
+        return settings.bigPoints() || settings.cardMode() == CardMode.DIFFERENT_CARDS || settings.extraRow();
+    }
+
+    // One player's card (or the card all players share): the four coloured rows with every
+    // enabled option applied, plus the option rows that belong to that card.
+    private List<Row> buildCard(boolean ownCard) {
+        List<Row> rows = baseColourRows(ownCard);
+        if (settings.randomOrder()) shuffleDisplayValues(rows);
+        if (settings.extraRow()) applyExtraRow(rows);
+        if (settings.connectedCells()) applyConnectedCells(rows);
+        applyDoubleVariants(rows);
+        // Big Points: two bonus rows interleaved between RED-YELLOW and GREEN-BLUE.
+        if (settings.bigPoints()) return interleaveWithBonusRows(rows);
+        if (settings.bonusA()) {
+            applyBonusBoxes(rows);
+            rows.add(buildBonusBar(ownCard));
+        }
+        if (settings.bonusB()) {
+            // Bonus B unique cards: keep the standard row colours (so row index ≡ lock colour and
+            // closures stay correct) and instead give each player a different row→bonus mapping.
+            applyBonusBBoxes(rows, ownCard ? randomSlotPermutation() : IDENTITY_SLOTS);
+            rows.add(buildBonusBStrip());
+        }
+        return rows;
+    }
+
+    private List<Row> baseColourRows(boolean ownCard) {
+        if (settings.luckyCross()) {
+            int gap = ownCard ? random.nextInt(luckyCrossGaps().length) : 0;
+            return buildStandardRowsWithLuckyCross(gap);
+        }
+        // Mixed colours: each own card gets an independent colour scramble.
+        return settings.mixedColors() ? buildMixedColorRows() : buildStandardRows();
+    }
+
+    // The X-Change and Lucky Number rows, in that order, after every card's own rows. The same
+    // Row objects are appended to every card.
+    private List<Row> sharedTrailingRows() {
+        List<Row> rows = new ArrayList<>();
+        if (settings.xChange()) rows.add(buildXChangeRow());
+        if (settings.luckyNumber()) rows.add(buildLuckyRow());
+        return rows;
+    }
+
+    private static List<Row> withTrailingRows(List<Row> card, List<Row> trailingRows) {
+        card.addAll(trailingRows);
+        return card;
     }
 
     /**

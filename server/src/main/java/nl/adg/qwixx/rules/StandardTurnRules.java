@@ -534,7 +534,7 @@ public class StandardTurnRules implements TurnRules {
     // ── Cell crossing ─────────────────────────────────────────────────────────
 
     private List<GameAction> crossCellActions(GameState state, UUID playerId, boolean isActive) {
-        return cellCrosser.crossCellActions(state, playerId, isActive, getMinCrossesRequired());
+        return new CrossCellActionFinder(state, playerId, isActive, getMinCrossesRequired()).find();
     }
 
     protected Map<Integer, Set<String>> crossCellWithAutoTags(GameState state, UUID playerId, int rowIndex, String cellId) {

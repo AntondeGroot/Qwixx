@@ -9,6 +9,8 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import nl.adg.qwixx.data.BonusBKind;
 import nl.adg.qwixx.data.Cell;
 import nl.adg.qwixx.data.CellTag;
@@ -517,6 +519,20 @@ class ConfigurableGameStyleFactoryTest {
                 .buildRows(List.of(p1, p2));
         assertNotSame(result.get(p1), result.get(p2),
                 "Different-cards mode must give each player a distinct row list");
+    }
+
+    @Test
+    void luckyCross_differentCardsModeVariesTheLayoutBetweenPlayers() {
+        ConfigurableGameStyleFactory f = new ConfigurableGameStyleFactory(
+                GameSettings.builder().luckyCross(true).cardMode(CardMode.DIFFERENT_CARDS).build(), new Random(1));
+        // Far more players than a real game has, so that every possible layout gets drawn.
+        List<UUID> players = Stream.generate(UUID::randomUUID).limit(40).toList();
+
+        Set<Set<Integer>> redRowLayouts = f.buildRows(players).values().stream()
+                .map(rows -> crossPositions(rows.getFirst()))
+                .collect(Collectors.toSet());
+
+        assertEquals(4, redRowLayouts.size(), "own cards must use all 4 Lucky Cross layouts, not always the same one");
     }
 
     @Test

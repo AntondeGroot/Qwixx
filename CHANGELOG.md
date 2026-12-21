@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.1](https://github.com/AntondeGroot/Qwixx/compare/v2.0.0...v2.0.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **rules:** skip Lucky Cross fields when offering the Longo bonus cell ([7b37467](https://github.com/AntondeGroot/Qwixx/commit/7b37467bb84cb908502fcc841961bf4d87ad8cff))
+* **rules:** skip Lucky Cross fields when offering the Longo bonus cell ([e92bdd5](https://github.com/AntondeGroot/Qwixx/commit/e92bdd594ab1fabd6280d49a47cd0a2b21a4cdd1))
+* **rules:** stop offering Big Points bonus cells once the colour die … ([dfb4bc8](https://github.com/AntondeGroot/Qwixx/commit/dfb4bc841bcfc39e982b38b00746a9d0b921c608))
+* **rules:** stop offering Big Points bonus cells once the colour die is used ([66c1756](https://github.com/AntondeGroot/Qwixx/commit/66c17568a1435f76b15ac6cfa51ebf572c00dd33))
+
 ## [2.0.0](https://github.com/AntondeGroot/Qwixx/compare/v1.0.0...v2.0.0) (2026-12-20)
 
 

@@ -5,7 +5,6 @@
       "release-type": "simple",
       "package-name": "qwixx",
       "include-component-in-tag": false,
-      "release-as": "2.0.0",
       "extra-files": [
         "server/pom.xml",
         { "type": "json", "path": "client/package.json", "jsonpath": "$.version" },

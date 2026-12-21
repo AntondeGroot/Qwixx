@@ -104,10 +104,11 @@ public class LongoTurnRules extends StandardTurnRules {
         return effectiveWW != null && bonuses.contains(effectiveWW);
     }
 
+    // Lucky Cross fields are skipped: they can only be crossed with a 1+5 combo.
     private Optional<CrossCellAction> leftmostBonusCellAction(UUID playerId, int rowIndex, Row row, RowState rowState) {
         int rightmost = rightmostCrossedPosition(row, rowState);
         return row.cells().stream()
-                .filter(c -> isReachableCell(c, rightmost, rowState.crossedCells()))
+                .filter(c -> !isLuckyCrossCell(c) && isReachableCell(c, rightmost, rowState.crossedCells()))
                 .min(Comparator.comparingInt(Cell::position))
                 .map(cell -> new CrossCellAction(playerId, rowIndex, cell.id(), DiceCombination.WHITE_WHITE));
     }

@@ -15,6 +15,7 @@ import nl.adg.qwixx.action.CrossCellAction;
 import nl.adg.qwixx.action.DeclareLockIntentAction;
 import nl.adg.qwixx.action.DiceCombination;
 import nl.adg.qwixx.action.EndTurnAction;
+import nl.adg.qwixx.action.GameAction;
 import nl.adg.qwixx.action.RollAction;
 import nl.adg.qwixx.data.Cell;
 import nl.adg.qwixx.data.CellTag;
@@ -179,6 +180,24 @@ class LongoTurnRulesTest {
         assertTrue(rules.getValidActions(state, p1).stream()
                 .anyMatch(a -> a instanceof CrossCellAction cc
                         && cc.rowIndex() == 1 && cc.cellId().equals(row1FirstCell)));
+    }
+
+    @Test
+    void bonusActionSkipsLuckyCrossFieldAndTargetsNextNormalCell() {
+        // The fixed roll has no 1+5, so a Lucky Cross field may not be crossed this turn.
+        GameState state = stateAfterRoll(p1, p1, p2);
+        state.setVariantData(new LongoVariantData(Map.of(p1, List.of(FIXED_WHITE_SUM))));
+        List<Cell> redCells = state.sheetLayouts().get(p1).rows().getFirst().cells();
+        Cell luckyCrossField = redCells.getFirst();
+        luckyCrossField.setTags(List.of(new CellTag.LuckyCross()));
+
+        List<GameAction> actions = rules.getValidActions(state, p1);
+
+        assertFalse(actions.contains(new CrossCellAction(p1, 0, luckyCrossField.id(), DiceCombination.WHITE_WHITE)),
+                "the bonus must not offer a Lucky Cross field");
+        CrossCellAction bonusCross = new CrossCellAction(p1, 0, redCells.get(1).id(), DiceCombination.WHITE_WHITE);
+        assertTrue(actions.contains(bonusCross), "the bonus must offer the next normal cell instead");
+        assertDoesNotThrow(() -> rules.apply(state, bonusCross));
     }
 
     @Test

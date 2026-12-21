@@ -6,6 +6,7 @@ import java.util.Objects;
 import nl.adg.qwixx.game.exception.GameAlreadyStartedException;
 import nl.adg.qwixx.game.exception.GameNotFinishedException;
 import nl.adg.qwixx.game.exception.GameNotStartedException;
+import nl.adg.qwixx.game.exception.PlayerAlreadyInGameException;
 import nl.adg.qwixx.game.exception.SessionNotFoundException;
 import nl.adg.qwixx.generated.model.ErrorResponseDto;
 import nl.adg.qwixx.rules.IllegalMoveException;
@@ -25,7 +26,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler({GameAlreadyStartedException.class, GameNotStartedException.class,
-                        GameNotFinishedException.class})
+                        GameNotFinishedException.class, PlayerAlreadyInGameException.class})
     public ResponseEntity<ErrorResponseDto> handleConflict(RuntimeException ex, HttpServletRequest request) {
         return response(HttpStatus.CONFLICT, ex.getMessage(), request);
     }

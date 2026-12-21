@@ -167,11 +167,7 @@ public class GamesApiDelegateImpl implements GamesApiDelegate {
     public ResponseEntity<Void> leaveGame(String sessionId, String playerId) {
         GameSession session = require(sessionId);
         try {
-            if (session.status() == SessionStatus.IN_PROGRESS) {
-                session.exitGame(UUID.fromString(playerId));
-            } else {
-                session.removePlayer(UUID.fromString(playerId));
-            }
+            session.leave(UUID.fromString(playerId));
         } catch (IllegalArgumentException ex) {
             throw new SessionNotFoundException(playerId, ex);
         }

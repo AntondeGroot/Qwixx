@@ -1,5 +1,6 @@
 package nl.adg.qwixx.web;
 
+import java.util.Optional;
 import nl.adg.qwixx.game.GameRegistry;
 import nl.adg.qwixx.game.GameSession;
 import nl.adg.qwixx.game.exception.GameNotStartedException;
@@ -22,18 +23,16 @@ public class GameStatesApiDelegateImpl implements GamestatesApiDelegate {
     public ResponseEntity<GameStateDto> getGameState(
             String sessionId, Long stateVersion) {
         GameSession session = require(sessionId);
-        var state = session.currentState();
-        if (state == null) throw new GameNotStartedException(sessionId);
+        Optional<GameStateDto> changed = session.underLock(() -> {
+            var state = session.currentState();
+            if (state == null) throw new GameNotStartedException(sessionId);
+            if (stateVersion != null && stateVersion == state.version()) return Optional.empty();
+            return Optional.of(GameStateMapper.toDto(state, session));
+        });
 
-        if (stateVersion != null && stateVersion == state.version()) {
-            return ResponseEntity.status(HttpStatus.NOT_MODIFIED)
-                    .cacheControl(NO_STORE)
-                    .build();
-        }
-
-        return ResponseEntity.ok()
-                .cacheControl(NO_STORE)
-                .body(GameStateMapper.toDto(state, session));
+        return changed
+                .map(dto -> ResponseEntity.ok().cacheControl(NO_STORE).body(dto))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_MODIFIED).cacheControl(NO_STORE).build());
     }
 
     private GameSession require(String sessionId) {

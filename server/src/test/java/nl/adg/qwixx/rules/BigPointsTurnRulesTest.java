@@ -175,7 +175,7 @@ class BigPointsTurnRulesTest {
         crossCellWithValue(state, p1, RED_ROW, "5");
         rules.apply(state, new RollAction(p1));
 
-        String bonus7id = bonusCellId(state, p1, BONUS_RY, "7");
+        String bonus7id = cellId(state, p1, BONUS_RY, "7");
         assertFalse(rules.getValidActions(state, p1).stream()
                         .anyMatch(a -> a instanceof CrossCellAction cc
                                 && cc.rowIndex() == BONUS_RY && cc.cellId().equals(bonus7id)),
@@ -207,11 +207,28 @@ class BigPointsTurnRulesTest {
         crossCellWithValue(state, p1, BONUS_RY, "8");
         rules.apply(state, new RollAction(p1));
 
-        String bonus7id = bonusCellId(state, p1, BONUS_RY, "7");
+        String bonus7id = cellId(state, p1, BONUS_RY, "7");
         assertFalse(rules.getValidActions(state, p1).stream()
                         .anyMatch(a -> a instanceof CrossCellAction cc
                                 && cc.rowIndex() == BONUS_RY && cc.cellId().equals(bonus7id)),
                 "bonus '7' must not be offered when bonus '8' (position 2) is already crossed");
+    }
+
+    @Test
+    void bonusCell_notOfferedForWhiteWhite_afterColorDieUsed() {
+        // WW=7 matches bonus "7", but using the color die forfeits white+white — for bonus cells too.
+        GameState state = bigPointsStateInRoll(p1, p1, p2);
+        crossCellWithValue(state, p1, RED_ROW, "7");        // satisfy prereq
+        rules.apply(state, new RollAction(p1));
+        String bonus7id = cellId(state, p1, BONUS_RY, "7");
+        CrossCellAction bonusCross = new CrossCellAction(p1, BONUS_RY, bonus7id, DiceCombination.WHITE_WHITE);
+        assertTrue(rules.getValidActions(state, p1).contains(bonusCross), "offered while both dice are unused");
+
+        String green8id = cellId(state, p1, GREEN_ROW, "8");   // white2+green = 8
+        rules.apply(state, new CrossCellAction(p1, GREEN_ROW, green8id, DiceCombination.WHITE_COLOR));
+
+        assertFalse(rules.getValidActions(state, p1).stream().anyMatch(a -> a instanceof CrossCellAction),
+                "no cell, bonus or otherwise, may be offered once the color die is used");
     }
 
     // -------------------------------------------------------------------------
@@ -322,7 +339,7 @@ class BigPointsTurnRulesTest {
         progress.updateRowState(rowIndex, new RowState(updated, false));
     }
 
-    private String bonusCellId(GameState state, UUID playerId, int rowIndex, String value) {
+    private String cellId(GameState state, UUID playerId, int rowIndex, String value) {
         return state.sheetLayouts().get(playerId).rows().get(rowIndex).cells().stream()
                 .filter(c -> c.displayValue().equals(value))
                 .map(Cell::id)

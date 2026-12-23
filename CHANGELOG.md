@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.1.0](https://github.com/AntondeGroot/Qwixx/compare/v2.0.1...v2.1.0) (2026-12-23)
+
+
+### Features
+
+* **deploy:** run Qwixx as a native image on a low-memory Pi ([db30cee](https://github.com/AntondeGroot/Qwixx/commit/db30cee8b2be7782dd65aa4e056ee1f42534c292))
+* **deploy:** run Qwixx as a native image on a low-memory Pi ([88583a2](https://github.com/AntondeGroot/Qwixx/commit/88583a278f96e56f41dfb6d14a4c85449766414e))
+
+
+### Bug Fixes
+
+* handle double-clicked requests once ([242d186](https://github.com/AntondeGroot/Qwixx/commit/242d1866b42c818220ce1512abcb9bc761146723))
+* handle double-clicked requests once ([dd2608b](https://github.com/AntondeGroot/Qwixx/commit/dd2608b64588630c75505d036e39c0b5582d8f81))
+
 ## [2.0.1](https://github.com/AntondeGroot/Qwixx/compare/v2.0.0...v2.0.1) (2026-12-21)
 
 

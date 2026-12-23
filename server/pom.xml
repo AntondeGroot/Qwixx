@@ -483,6 +483,17 @@
               </execution>
             </executions>
           </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <!-- Puts the built Angular app (client/dist) into the server's static files. Separate from
+         frontend, which builds it, so the native build can bundle an app built beforehand: its
+         container has no Node. Combine with frontend to build and bundle in one go. -->
+    <profile>
+      <id>client-dist</id>
+      <build>
+        <plugins>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-resources-plugin</artifactId>
@@ -619,6 +630,64 @@
       </build>
     </profile>
 
+    <!-- Builds the game as a native image, target/qwixx-native: a program that runs without Java and
+        needs far less memory, for a Pi with 1 GB of RAM (see GWT_GameRoom/choose-runtime.sh).
+        Needs GraalVM's native-image, and several GB of RAM: deploy.sh runs it on the laptop,
+        in a Linux container (ops/native-build), never on the Pi. Combine with client-dist. -->
+    <profile>
+      <id>native</id>
+      <dependencies>
+        <!-- The WAR gets its Tomcat from the server it is dropped into; the image brings its own. -->
+        <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-tomcat</artifactId>
+          <scope>compile</scope>
+        </dependency>
+      </dependencies>
+      <build>
+        <plugins>
+          <!-- Works out at build time what Spring would otherwise find by reflection at startup. -->
+          <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>process-aot</id>
+                <goals>
+                  <goal>process-aot</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.graalvm.buildtools</groupId>
+            <artifactId>native-maven-plugin</artifactId>
+            <!-- The version Spring Boot's dependencies name (native-build-tools-plugin.version). -->
+            <version>1.1.21</version>
+            <configuration>
+              <!-- Not "qwixx": target/qwixx/ is the WAR, unpacked. -->
+              <imageName>qwixx-native</imageName>
+              <mainClass>nl.adg.qwixx.QwixxApplication</mainClass>
+              <!-- The compiled classes, not the WAR, which hides them in WEB-INF/classes. -->
+              <classesDirectory>${project.build.outputDirectory}</classesDirectory>
+              <buildArgs>
+                <!-- By default the image needs an ARMv8.1 CPU; a Raspberry Pi 4 has ARMv8.0. -->
+                <buildArg>-march=compatibility</buildArg>
+              </buildArgs>
+            </configuration>
+            <executions>
+              <execution>
+                <id>build-native</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>compile-no-fork</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
   </profiles>
 
 </project>

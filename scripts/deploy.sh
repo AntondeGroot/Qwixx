@@ -16,6 +16,29 @@ fi
 SSH="ssh -i ~/.ssh/pi_deploy_key $TARGET"
 SCP="scp -i ~/.ssh/pi_deploy_key"
 
+# How the Pi runs its games, chosen with GWT_GameRoom/choose-runtime.sh: jvm puts the WAR in the
+# shared Tomcat, native runs Qwixx as a native image of its own (ops/runtime/). Checked now, so a
+# missing Docker for the native build stops the deploy before the long build and test run.
+source ops/runtime/tomcat.sh
+source ops/runtime/native.sh
+find_tomcat
+RUNTIME=$($SSH "cat /opt/gameroom/runtime 2>/dev/null || echo jvm")
+case "$RUNTIME" in
+  jvm)
+    echo "☕ The Pi runs its games on Java: Qwixx goes into Tomcat."
+    PORT=$TOMCAT_PORT UNIT=$TOMCAT_UNIT ;;
+  native)
+    echo "🪶 The Pi runs its games as native images: Qwixx is built as one."
+    if ! docker info > /dev/null 2>&1; then
+      echo "❌ The native image is built in Docker, which isn't running. Start Docker Desktop and deploy again."
+      exit 1
+    fi
+    PORT=$NATIVE_PORT UNIT=$NATIVE_UNIT ;;
+  *)
+    echo "❌ /opt/gameroom/runtime on $TARGET says '$RUNTIME', not jvm or native. Run GWT_GameRoom/choose-runtime.sh."
+    exit 1 ;;
+esac
+
 # Kill leftover test processes from a previous (possibly crashed) run: Selenium's
 # chromedriver + its "Chrome for Testing" browser, and any stale ng serve on the
 # Playwright port. Scoped to test-only names so a normal Chrome is never touched.
@@ -43,59 +66,39 @@ echo "🔨 Running client e2e (Playwright)..."
 (cd client && npx playwright install chromium >/dev/null && npm run e2e)
 
 echo "🔨 Building frontend and running all tests..."
-mvn clean verify -P frontend --file server/pom.xml
+mvn clean verify -P frontend,client-dist --file server/pom.xml
 
-# Tomcat itself is provisioned by the GameRoom project (setup-tomcat.sh); this script only drops
-# the WAR in. qwixx.war is served at /qwixx, the prefix the client is built for.
-# Use whichever tomcat<N> is running, so a Tomcat upgrade there needs no change here.
-TOMCAT=$($SSH "systemctl list-units 'tomcat*.service' --state=active --no-legend --plain \
-  | awk '{print \$1}' | sed 's/\.service\$//' | grep -E '^tomcat[0-9]+\$' | sort -V | tail -1")
-TOMCAT_PORT="${TOMCAT_PORT:-8090}"
-WEBAPPS=/var/lib/$TOMCAT/webapps
-TOMCAT_URL=http://127.0.0.1:$TOMCAT_PORT
-LOG_FILE=/var/log/$TOMCAT/qwixx.log
+if [ "$RUNTIME" = native ]; then
+  # The same code the tests just passed with on Java, compiled for the Pi, with the Angular app
+  # built above. A few minutes.
+  echo "🧱 Building the native image (in Docker)..."
+  ./ops/native-build/build.sh
+fi
 
-if [ -z "$TOMCAT" ] || ! $SSH "test -d $WEBAPPS"; then
+if [ "$RUNTIME" = jvm ] && ! tomcat_is_running; then
   echo "❌ No running Tomcat on $TARGET. Run ./setup-tomcat.sh in the GameRoom project first."
   exit 1
 fi
-echo "🐱 Deploying into $TOMCAT ($WEBAPPS)"
 
-echo "⚙️  Ensuring application override config exists..."
-# Tomcat's unit only lets the JVM write under /var/log/tomcat<N>, so the log lives there.
-$SSH "
-sudo mkdir -p /opt/qwixx
-if [ ! -f /opt/qwixx/application-override.yaml ]; then
-  sudo tee /opt/qwixx/application-override.yaml > /dev/null << 'EOF'
-# Activates the rotation caps packaged in application.properties (10MB/file, 100MB total).
+# Written every deploy. In Tomcat, Qwixx logs to a file of its own (see ops/runtime/tomcat.sh); as a
+# native image it logs to its own journal, so no file.
+echo "⚙️  Writing application override config..."
+LOGGING="{}"
+if [ "$RUNTIME" = jvm ]; then
+  LOGGING="# Activates the rotation caps packaged in application.properties (10MB/file, 100MB total).
 logging:
   file:
-    name: $LOG_FILE
-EOF
+    name: $TOMCAT_LOG_FILE"
 fi
-# Migrate an override written for the old standalone service or an older Tomcat: neither log dir
-# is writable from the current Tomcat.
-sudo sed -i -E -e 's#(/opt/qwixx/logs|/var/log/tomcat[0-9]+)/qwixx\.log#$LOG_FILE#' \
-  -e '/nginx strips \/qwixx\/ prefix/d' \
-  /opt/qwixx/application-override.yaml"
+$SSH "sudo mkdir -p /opt/qwixx && sudo tee /opt/qwixx/application-override.yaml > /dev/null << 'EOF'
+$LOGGING
+EOF"
 
-echo "📦 Uploading..."
-$SCP server/target/qwixx.war $TARGET:/home/ubuntu/qwixx.war
-
-echo "🚀 Deploying to Tomcat..."
-# Copy under a name Tomcat ignores, then rename: a same-filesystem mv is atomic, so Tomcat never
-# picks up a half-written WAR. Its autodeployer notices the new file and redeploys the app.
-$SSH "sudo install -o tomcat -g tomcat -m 644 /home/ubuntu/qwixx.war $WEBAPPS/.qwixx.war.tmp \
-  && sudo mv $WEBAPPS/.qwixx.war.tmp $WEBAPPS/qwixx.war && rm /home/ubuntu/qwixx.war"
-
-# The exploded dir is recreated on redeploy, so 'newer than the WAR' rules out the old version
-# still answering; then wait until Spring has started and serves the app.
-$SSH "for i in \$(seq 1 90); do
-  if [ $WEBAPPS/qwixx -nt $WEBAPPS/qwixx.war ] && curl -sf -o /dev/null $TOMCAT_URL/qwixx/; then exit 0; fi
-  sleep 2
-done
-echo '❌ Qwixx did not come up in Tomcat. See $LOG_FILE and journalctl -u $TOMCAT.'
-exit 1"
+if [ "$RUNTIME" = native ]; then
+  install_native
+else
+  install_in_tomcat
+fi
 
 echo "🔀 Installing nginx route..."
 # The route is a file of its own in app-routes/, included from GameRoom's site, so GameRoom needs no
@@ -105,7 +108,7 @@ echo "🔀 Installing nginx route..."
 ROUTES_DIR=/etc/nginx/app-routes
 ROUTE_CONF=$ROUTES_DIR/qwixx.conf
 NGINX_SITE=/etc/nginx/sites-enabled/gameroom
-$SCP ops/nginx-route.conf "$TARGET:/home/ubuntu/qwixx-route.conf"
+sed "s|@UPSTREAM@|http://127.0.0.1:$PORT|" ops/nginx-route.conf | $SSH "cat > /home/ubuntu/qwixx-route.conf"
 $SSH "
 set -e
 if ! grep -q 'include $ROUTES_DIR/\*.conf;' $NGINX_SITE; then
@@ -129,17 +132,28 @@ echo "🎲 Listing the game in the game room..."
 # its route, so the room never offers a game that isn't there. Written under a name the game room
 # ignores and then renamed, so it never reads half a file.
 GAMES_DIR=/opt/gameroom/games.d
-sed "s|@TOMCAT_UNIT@|$TOMCAT.service|" ops/gameroom-entry.yaml | $SSH "sudo mkdir -p $GAMES_DIR \
+sed -e "s|@PORT@|$PORT|" -e "s|@UNIT@|$UNIT|" ops/gameroom-entry.yaml | $SSH "sudo mkdir -p $GAMES_DIR \
   && sudo tee $GAMES_DIR/.qwixx.yaml.tmp > /dev/null && sudo mv $GAMES_DIR/.qwixx.yaml.tmp $GAMES_DIR/qwixx.yaml"
 
+# Only now that the route and the game room point at the new one: switching never leaves the game
+# unreachable. Does nothing when the game already ran this way.
+if [ "$RUNTIME" = native ]; then
+  echo "🧹 Undeploying Qwixx from Tomcat, if it is there..."
+  remove_from_tomcat
+else
+  echo "🧹 Removing Qwixx's native image, if there is one..."
+  remove_native
+fi
+
 echo "🧹 Retiring the standalone service..."
-# One-time migration. Only once nginx forwards /qwixx/ to Tomcat (the route above); stopping
-# it earlier would take the game offline.
+# One-time migration from before the shared Tomcat, when qwixx.service ran /opt/qwixx/qwixx.jar.
+# The native image's unit has that name too, so only the jar tells the old service apart. Only once
+# nginx forwards /qwixx/ to Tomcat (the route above); stopping it earlier would take the game offline.
 $SSH "
-if [ -f /etc/systemd/system/qwixx.service ]; then
-  if grep -rqs '127.0.0.1:8090/qwixx/' /etc/nginx/sites-enabled/gameroom /etc/nginx/app-routes/; then
+if [ -f /opt/qwixx/qwixx.jar ]; then
+  if grep -rqs '127.0.0.1:$TOMCAT_PORT/qwixx/' /etc/nginx/app-routes/; then
     sudo systemctl disable --now qwixx
-    sudo rm /etc/systemd/system/qwixx.service /opt/qwixx/qwixx.jar
+    sudo rm -f /etc/systemd/system/qwixx.service /opt/qwixx/qwixx.jar
     sudo rm -rf /opt/qwixx/logs
     sudo systemctl daemon-reload
   else

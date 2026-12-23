@@ -1,0 +1,18 @@
+# Qwixx as a native image on the Pi, installed by scripts/deploy.sh as
+# /etc/systemd/system/qwixx.service when the Pi runs its games as native images
+# (/opt/gameroom/runtime says native; see GWT_GameRoom/choose-runtime.sh). Then the game needs no
+# Java and no Tomcat: /opt/qwixx/qwixx-native is the whole of it, served at /qwixx on its own port,
+# as the WAR is in Tomcat. It reads the same /opt/qwixx/application-override.yaml, and logs to the
+# journal (journalctl -u qwixx).
+[Unit]
+Description=Qwixx
+After=network.target
+
+[Service]
+User=ubuntu
+ExecStart=/opt/qwixx/qwixx-native -Xmx@HEAP@ --server.port=@PORT@ --server.servlet.context-path=/qwixx
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

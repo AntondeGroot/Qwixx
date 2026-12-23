@@ -12,13 +12,21 @@ public class SpringAppTestHelper {
     private static ConfigurableApplicationContext context;
     private static int port = -1;
 
+    /**
+     * Where the dev bundle goes, relative to client/: not Angular's default dist/client, which holds
+     * the production build that deploy.sh packs into the WAR and the native image. Built there, it
+     * replaced that build, and the native image served a client that looks for the app at / instead
+     * of /qwixx/.
+     */
+    private static final String E2E_BUNDLE = "dist/e2e";
+
     public static synchronized void startApp() {
         if (context != null) return;
 
         Path clientRoot = Path.of(System.getProperty("user.dir")).resolve("../client").normalize().toAbsolutePath();
         buildAngularDevBundle(clientRoot.toFile());
 
-        String clientDist = clientRoot.resolve("dist/client/browser").toString();
+        String clientDist = clientRoot.resolve(E2E_BUNDLE + "/browser").toString();
         SpringApplication app = new SpringApplication(QwixxApplication.class);
         // "e2e" profile: enables TestController, disables demo-game auto-setup
         app.setAdditionalProfiles("e2e");
@@ -51,8 +59,8 @@ public class SpringAppTestHelper {
         try {
             System.out.println("[E2E] Building Angular dev bundle…");
             String[] cmd = isWindows()
-                    ? new String[]{"cmd", "/c", "npm", "run", "build", "--", "--configuration=development"}
-                    : new String[]{"npm", "run", "build", "--", "--configuration=development"};
+                    ? new String[]{"cmd", "/c", "npm", "run", "build", "--", "--configuration=development", "--output-path=" + E2E_BUNDLE}
+                    : new String[]{"npm", "run", "build", "--", "--configuration=development", "--output-path=" + E2E_BUNDLE};
 
             // Never inheritIO(): this JVM's native stdin/stdout is Failsafe's command channel, and a
             // child process touching it fails the build with "std/in stream corrupted".

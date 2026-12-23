@@ -5,14 +5,15 @@
 id: qwixx
 # Only a fallback: the game room asks the game for its name in the player's language (/game-name).
 name: Qwixx
-# Where the game room calls the game itself: Tomcat directly, at the WAR's context path. Keep the
-# host "localhost": the game room's GameOptionsPresenter treats any other host as a public URL for
-# the settings iframe.
-baseUrl: http://localhost:8090/qwixx
+# Where the game room calls the game itself, not through nginx: in Tomcat or on its own port, as
+# the Pi runs it; deploy.sh fills it in. Keep the host "localhost": the game room's
+# GameOptionsPresenter treats any other host as a public URL for the settings iframe.
+baseUrl: "http://localhost:@PORT@/qwixx"
 # Through nginx, so the game is only offered when its route works too.
 healthUrl: http://localhost:80/qwixx/
-# The Tomcat the WAR runs in, whose journal the admin logs page reads; deploy.sh fills it in.
-unit: "@TOMCAT_UNIT@"
+# The systemd unit whose journal the admin logs page reads: the Tomcat the WAR runs in, or Qwixx's
+# own; deploy.sh fills it in.
+unit: "@UNIT@"
 minPlayers: 1
 maxPlayers: 5
 # The game serves /settings?embed=1, shown in an iframe in the game room's options dialog.

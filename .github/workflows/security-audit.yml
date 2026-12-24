@@ -35,7 +35,10 @@ jobs:
           distribution: temurin
           cache: maven
 
-      - run: mvn verify -P security-check --batch-mode --no-transfer-progress
+      # The goal on its own, not `mvn verify`: that runs the browser tests first, which need the client
+      # set up and would fail the job before the scan starts.
+      - name: Scan dependencies
+        run: mvn -P security-check org.owasp:dependency-check-maven:check --batch-mode --no-transfer-progress
         working-directory: server
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}

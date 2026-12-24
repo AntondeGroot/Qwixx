@@ -3,6 +3,7 @@ name: Security Audit
 on:
   schedule:
     - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 jobs:
   npm-audit:
@@ -42,3 +43,33 @@ jobs:
         working-directory: server
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+
+  # A red scheduled run is easy to miss, so a failure becomes an issue. One at a time: while it is
+  # open, later failures add nothing. Close it once the audit is green again.
+  report-failure:
+    name: Open an issue on failure
+    needs: [npm-audit, owasp]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue unless one is already open
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Security audit failed
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NPM_RESULT: ${{ needs.npm-audit.result }}
+          OWASP_RESULT: ${{ needs.owasp.result }}
+        run: |
+          open_issues=$(gh issue list --state open --limit 1000 --json title \
+            --jq '[.[] | select(.title == env.TITLE)] | length')
+          if [ "$open_issues" -gt 0 ]; then
+            echo "An issue is already open."
+            exit 0
+          fi
+          gh issue create --title "$TITLE" --assignee AntondeGroot --body "The security audit failed: $RUN_URL
+
+          - npm audit (client): $NPM_RESULT
+          - OWASP (server): $OWASP_RESULT"

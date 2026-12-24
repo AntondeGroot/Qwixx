@@ -7,28 +7,18 @@ on:
   push:
     branches: [ "main" ]
 
-permissions:
-  contents: write
-  pull-requests: write
+# Everything goes through RELEASE_PLEASE_TOKEN; the built-in token needs no rights.
+permissions: {}
 
 jobs:
   release-please:
     name: Release PR
     runs-on: ubuntu-latest
     steps:
-      # A PR opened with GITHUB_TOKEN starts no workflows, so the required "ci" check would
-      # never report on it. RELEASE_PLEASE_TOKEN (a personal access token) lets CI run.
+      # A personal access token, because CI on a PR opened with GITHUB_TOKEN waits for someone to
+      # approve it. No fallback to GITHUB_TOKEN: a missing or expired token should fail here, visibly.
+      # The PR is then opened by the token's owner, so it is under "Created" on github.com/pulls;
+      # GitHub doesn't allow requesting a review from a PR's own author.
       - uses: googleapis/release-please-action@v5
-        id: release
         with:
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
-      # Puts the release PR under "Review requests" on github.com/pulls.
-      - name: Request a review of the release PR
-        if: steps.release.outputs.pr
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Raw JSON on purpose: fromJSON() of the empty output fails the whole workflow, `if` or not.
-          PR_JSON: ${{ steps.release.outputs.pr }}
-        run: |
-          gh pr edit "$(jq -r .number <<< "$PR_JSON")" --repo "$GITHUB_REPOSITORY" \
-            --add-reviewer AntondeGroot
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}

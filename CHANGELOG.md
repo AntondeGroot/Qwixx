@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.1.1](https://github.com/AntondeGroot/Qwixx/compare/v2.1.0...v2.1.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* audit security warnings in devtools ([9791d06](https://github.com/AntondeGroot/Qwixx/commit/9791d06a8036a8462b897a08009768d2da70561a))
+* audit security warnings in devtools ([186d5d3](https://github.com/AntondeGroot/Qwixx/commit/186d5d321e0f3b5a9bd44905ed9587a475e1131e))
+* **ci:** make the security audit scan, and open an issue when it fails ([61d041a](https://github.com/AntondeGroot/Qwixx/commit/61d041a371801d0f7f7056aff03a233e0d376ca1))
+* **ci:** only open an issue for npm findings that have a fix ([08d38af](https://github.com/AntondeGroot/Qwixx/commit/08d38af04ce7000f1178fc859afacd6b15c8f85b))
+* **ci:** open release PRs with a personal token so CI runs on them ([d1811f6](https://github.com/AntondeGroot/Qwixx/commit/d1811f616d5c570194c4379c008141c43fa7fca3))
+* **ci:** open release PRs with a personal token so CI runs on them ([f072bf3](https://github.com/AntondeGroot/Qwixx/commit/f072bf34c77ab598f1fa17dc5274668dd7046925))
+* **ci:** run the OWASP scan without the browser tests ([fddc446](https://github.com/AntondeGroot/Qwixx/commit/fddc446fd212e6aab603615108cd05ae66041624))
+* **e2e:** build the test client into dist/e2e, not over the productio… ([fa03d35](https://github.com/AntondeGroot/Qwixx/commit/fa03d35754471f3bdae17e334cfce1d8c34f95f6))
+* **e2e:** build the test client into dist/e2e, not over the production build ([fe1ce21](https://github.com/AntondeGroot/Qwixx/commit/fe1ce21613c2f76464e980aaea353c6c1a0e14ac))
+* run owasp scan and only open issues that have a fix ([b5cf22b](https://github.com/AntondeGroot/Qwixx/commit/b5cf22b4d01163a678d94bbdef9ef21cf62a3b66))
+
 ## [2.1.0](https://github.com/AntondeGroot/Qwixx/compare/v2.0.1...v2.1.0) (2026-12-23)
 
 

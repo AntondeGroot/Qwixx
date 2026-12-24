@@ -13,7 +13,7 @@
 
   <groupId>nl.adg.qwixx</groupId>
   <artifactId>server</artifactId>
-  <version>2.1.0</version><!-- x-release-please-version -->
+  <version>2.1.1</version><!-- x-release-please-version -->
   <!-- Deployed into the shared Tomcat on the Pi (provisioned by the GameRoom project). Still runnable
        locally with java -jar: the Boot repackage keeps an embedded Tomcat in WEB-INF/lib-provided. -->
   <packaging>war</packaging>

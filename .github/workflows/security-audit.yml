@@ -8,6 +8,8 @@ on:
 jobs:
   npm-audit:
     runs-on: ubuntu-latest
+    outputs:
+      fixable: ${{ steps.fixable.outputs.count }}
     steps:
       - uses: actions/checkout@v7
 
@@ -21,7 +23,17 @@ jobs:
         working-directory: client
 
       - name: Security audit
+        id: audit
         run: npm audit --audit-level=high
+        working-directory: client
+
+      - name: Count the high and critical findings that have a fix
+        id: fixable
+        if: failure() && steps.audit.outcome == 'failure'
+        run: |
+          count=$(npm audit --json | jq '[.vulnerabilities[]
+            | select((.severity == "high" or .severity == "critical") and .fixAvailable != false)] | length')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
         working-directory: client
 
   owasp:
@@ -46,10 +58,14 @@ jobs:
 
   # A red scheduled run is easy to miss, so a failure becomes an issue. One at a time: while it is
   # open, later failures add nothing. Close it once the audit is green again.
+  # npm findings without a fix open no issue: there is nothing to do yet. An npm audit that could not
+  # run has no count, and does open one. OWASP doesn't report fixes, so any failure there counts.
   report-failure:
     name: Open an issue on failure
     needs: [npm-audit, owasp]
-    if: failure()
+    if: >-
+      failure() && (needs.owasp.result == 'failure'
+      || (needs.npm-audit.result == 'failure' && needs.npm-audit.outputs.fixable != '0'))
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -61,6 +77,7 @@ jobs:
           TITLE: Security audit failed
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           NPM_RESULT: ${{ needs.npm-audit.result }}
+          NPM_FIXABLE: ${{ needs.npm-audit.outputs.fixable || 'not counted' }}
           OWASP_RESULT: ${{ needs.owasp.result }}
         run: |
           open_issues=$(gh issue list --state open --limit 1000 --json title \
@@ -71,5 +88,5 @@ jobs:
           fi
           gh issue create --title "$TITLE" --assignee AntondeGroot --body "The security audit failed: $RUN_URL
 
-          - npm audit (client): $NPM_RESULT
+          - npm audit (client): $NPM_RESULT (high or critical findings with a fix: $NPM_FIXABLE)
           - OWASP (server): $OWASP_RESULT"

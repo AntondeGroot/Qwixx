@@ -83,10 +83,10 @@
               "**/*.spec.ts"
             ],
             "coverageThresholds": {
-              "statements": 53.5,
-              "branches": 50,
-              "functions": 55.5,
-              "lines": 56.5
+              "statements": 62,
+              "branches": 56,
+              "functions": 61.5,
+              "lines": 65.5
             }
           }
         },

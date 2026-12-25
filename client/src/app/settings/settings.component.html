@@ -27,7 +27,7 @@
       }
     </div>
     @for (opt of group.options; track opt.key) {
-      <div [class.option-disabled]="form.get(opt.key)?.disabled" [class.option-variant]="opt.key === 'base'">
+      <div [class.option-disabled]="control(opt.key)?.disabled" [class.option-variant]="opt.key === 'base'">
         <div class="option-header">
           <label [for]="opt.key">{{ t(opt.labelKey) }}</label>
           @switch (opt.key) {
@@ -168,9 +168,9 @@
                   type="button"
                   class="variant-chip"
                   role="radio"
-                  [class.selected]="form.get(opt.key)?.value === val"
-                  [attr.aria-checked]="form.get(opt.key)?.value === val"
-                  [disabled]="form.get(opt.key)?.disabled"
+                  [class.selected]="control(opt.key)?.value === val"
+                  [attr.aria-checked]="control(opt.key)?.value === val"
+                  [disabled]="control(opt.key)?.disabled"
                   (click)="setOption(opt.key, val)"
                 >
                   {{ t('gameOption.choice.' + val) }}
@@ -192,9 +192,9 @@
                   type="button"
                   class="int-pill"
                   role="radio"
-                  [class.selected]="form.get(opt.key)?.value === n"
-                  [attr.aria-checked]="form.get(opt.key)?.value === n"
-                  [disabled]="form.get(opt.key)?.disabled"
+                  [class.selected]="control(opt.key)?.value === n"
+                  [attr.aria-checked]="control(opt.key)?.value === n"
+                  [disabled]="control(opt.key)?.disabled"
                   (click)="setOption(opt.key, n)"
                 >
                   {{ n }}

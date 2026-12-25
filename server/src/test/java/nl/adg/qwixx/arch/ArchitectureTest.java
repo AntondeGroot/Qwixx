@@ -114,18 +114,16 @@ class ArchitectureTest {
     @ArchTest
     static final ArchRule nothingThrowsGenericExceptions = NO_CLASSES_SHOULD_THROW_GENERIC_EXCEPTIONS;
 
-    // The two frozen rules already had violations when they were added. Those are listed in
-    // src/test/archunit_store and only new ones fail; a fixed one leaves the list by itself, so commit
-    // that change. as() keeps the name each list is stored under the same when ArchUnit rewords a rule.
-    // TODO: once a rule's list is empty, drop the freeze() around it.
+    @ArchTest
+    static final ArchRule nothingUsesJavaUtilLogging = NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
 
+    // This frozen rule already had violations when it was added. Those are listed in
+    // src/test/archunit_store and only new ones fail; a fixed one leaves the list by itself, so commit
+    // that change. as() keeps the name the list is stored under the same when ArchUnit rewords the rule.
+    // TODO: once the list is empty, drop the freeze() and the archunit_store folder.
     @ArchTest
     static final ArchRule nothingUsesFieldInjection =
             freeze(NO_CLASSES_SHOULD_USE_FIELD_INJECTION.as("no classes should use field injection"));
-
-    @ArchTest
-    static final ArchRule nothingUsesJavaUtilLogging =
-            freeze(NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING.as("no classes should use java.util.logging"));
 
     private static ArchRule isALeaf(String packageIdentifier) {
         return noClasses()

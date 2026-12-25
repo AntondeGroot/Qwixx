@@ -4,7 +4,8 @@ import jakarta.annotation.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
-import java.util.logging.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Named playing styles selectable in the game options UI.
@@ -29,7 +30,7 @@ public enum BotStrategy {
     /** Computed at runtime as the element-wise average of the three concrete profiles. */
     BALANCED;
 
-    private static final Logger log = Logger.getLogger(BotStrategy.class.getName());
+    private static final Logger log = LoggerFactory.getLogger(BotStrategy.class);
     // Intentional lazy memoization of the trained profile; the mutable field is deliberate.
     @SuppressWarnings("ImmutableEnumChecker")
     private transient volatile @Nullable BotProfile cachedProfile;
@@ -51,9 +52,9 @@ public enum BotStrategy {
         String resource = "/profiles/trained-" + name().toLowerCase(Locale.ROOT).replace('_', '-') + ".json";
         try (InputStream is = BotStrategy.class.getResourceAsStream(resource)) {
             if (is != null) return BotTrainer.load(is);
-            log.warning("Profile resource not found: " + resource + " — using DEFAULT");
+            log.warn("Profile resource not found: {} — using DEFAULT", resource);
         } catch (IOException e) {
-            log.warning("Failed to load profile " + resource + ": " + e.getMessage() + " — using DEFAULT");
+            log.warn("Failed to load profile {}: {} — using DEFAULT", resource, e.getMessage());
         }
         return BotProfile.DEFAULT;
     }

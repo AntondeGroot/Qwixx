@@ -16,7 +16,6 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import java.util.logging.Logger;
 import nl.adg.qwixx.action.GameAction;
 import nl.adg.qwixx.action.RollAction;
 import nl.adg.qwixx.bot.BotDecider;
@@ -38,6 +37,8 @@ import nl.adg.qwixx.state.SheetLayout;
 import nl.adg.qwixx.state.SheetProgress;
 import nl.adg.qwixx.state.TurnPhase;
 import nl.adg.qwixx.state.TurnState;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // `rules` and `state` are populated in start()/restart(), not the constructor.
 // TODO: does too much; split it by concept and drop the suppression.
@@ -56,7 +57,7 @@ public class GameSession {
     private static final long BOT_MOVE_MIN_MS = 800;
     private static final long BOT_MOVE_MAX_MS = 1_600;
 
-    private static final Logger log = Logger.getLogger(GameSession.class.getName());
+    private static final Logger log = LoggerFactory.getLogger(GameSession.class);
 
     private final String      sessionId;
     private final String      roomName;
@@ -432,7 +433,7 @@ public class GameSession {
             Thread.sleep(millis);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            log.warning("Bot roll delay interrupted");
+            log.warn("Bot roll delay interrupted");
         }
     }
 
@@ -456,9 +457,7 @@ public class GameSession {
         TurnPhase phase = turn.phase();
         UUID active = turn.activePlayerId();
 
-        if (botPlayerIds.contains(active)) {
-            if (phase == TurnPhase.ROLL || phase == TurnPhase.ACTIVE_MOVE) return active;
-        }
+        if (botPlayerIds.contains(active) && (phase == TurnPhase.ROLL || phase == TurnPhase.ACTIVE_MOVE)) return active;
 
         List<UUID> queue = turn.passivePlayerQueue();
         if (queue != null) {

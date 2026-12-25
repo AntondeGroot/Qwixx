@@ -9,13 +9,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.logging.Logger;
 import nl.adg.qwixx.bot.BotStrategy;
 import nl.adg.qwixx.state.CardMode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class GameOptionCatalog {
 
-    private static final Logger log = Logger.getLogger(GameOptionCatalog.class.getName());
+    private static final Logger log = LoggerFactory.getLogger(GameOptionCatalog.class);
     private static final String BASE = "base";
     private static final String BOT_COUNT = "botCount";
     private static final String BOT_STRATEGY = "botStrategy";
@@ -121,7 +122,7 @@ public class GameOptionCatalog {
                 case BONUS_B         -> builder.bonusB(bool(entry.getValue()));
                 case BOT_COUNT       -> builder.botCount(integer(entry.getValue()));
                 case BOT_STRATEGY    -> builder.botStrategy(BotStrategy.valueOf(str(entry.getValue())));
-                default              -> log.warning("unknown game option '" + entry.getKey() + "', ignoring");
+                default              -> log.warn("unknown game option '{}', ignoring", entry.getKey());
             }
         }
     }

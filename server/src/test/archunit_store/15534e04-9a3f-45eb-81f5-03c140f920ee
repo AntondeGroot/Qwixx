@@ -1,0 +1,3 @@
+Static Initializer <nl.adg.qwixx.bot.BotStrategy.<clinit>()> sets field <nl.adg.qwixx.bot.BotStrategy.log> in (BotStrategy.java:32)
+Static Initializer <nl.adg.qwixx.game.GameSession.<clinit>()> sets field <nl.adg.qwixx.game.GameSession.log> in (GameSession.java:59)
+Static Initializer <nl.adg.qwixx.game.options.GameOptionCatalog.<clinit>()> sets field <nl.adg.qwixx.game.options.GameOptionCatalog.log> in (GameOptionCatalog.java:18)

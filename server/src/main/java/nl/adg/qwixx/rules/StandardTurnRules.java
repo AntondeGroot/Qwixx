@@ -42,6 +42,8 @@ import nl.adg.qwixx.state.SheetProgress;
 import nl.adg.qwixx.state.TurnPhase;
 import nl.adg.qwixx.state.TurnState;
 
+// TODO: does too much; split it by concept and drop the suppression.
+@SuppressWarnings("PMD.GodClass")
 public class StandardTurnRules implements TurnRules {
 
     static final int MAX_PUNISHMENTS = 4;
@@ -589,6 +591,8 @@ public class StandardTurnRules implements TurnRules {
      * Returns an empty set when no 1+5 combo is present at all.
      */
     @Nullable
+    // TODO: complexity 18; split it to 15 or less and drop the suppression.
+    @SuppressWarnings("PMD.CognitiveComplexity")
     protected Set<Color> luckyCrossEligibleColors(@Nullable RollResult roll) {
         if (roll == null) return Set.of();
         int w1 = roll.white1(), w2 = roll.white2();

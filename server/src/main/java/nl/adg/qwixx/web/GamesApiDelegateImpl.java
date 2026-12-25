@@ -34,6 +34,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
+// TODO: does too much; split it by concept and drop the suppression.
+@SuppressWarnings("PMD.GodClass")
 public class GamesApiDelegateImpl implements GamesApiDelegate {
 
     /** How long the initial bot-turn runner waits for a client to subscribe before rolling anyway. */

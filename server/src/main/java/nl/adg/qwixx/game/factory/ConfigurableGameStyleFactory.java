@@ -31,6 +31,8 @@ import nl.adg.qwixx.state.CardMode;
 import nl.adg.qwixx.state.LongoVariantData;
 import nl.adg.qwixx.state.VariantData;
 
+// TODO: does too much; split it by concept and drop the suppression.
+@SuppressWarnings("PMD.GodClass")
 public class ConfigurableGameStyleFactory implements GameStyleFactory {
 
     private static final long PREVIEW_SEED = 42L;
@@ -725,6 +727,8 @@ public class ConfigurableGameStyleFactory implements GameStyleFactory {
     }
 
     // Picks 2 positions satisfying: intra-pair diff >= 3 and each >= 2 from every prevPair position.
+    // TODO: complexity 20; split it to 15 or less and drop the suppression.
+    @SuppressWarnings("PMD.CognitiveComplexity")
     private int[] pickPairPositions(List<Integer> shuffled, @Nullable int[] prevPair) {
         for (int i = 0; i < shuffled.size(); i++) {
             for (int j = i + 1; j < shuffled.size(); j++) {

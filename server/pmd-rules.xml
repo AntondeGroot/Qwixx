@@ -30,4 +30,28 @@
     <exclude name="AvoidInstantiatingObjectsInLoops"/>
   </rule>
 
+  <!-- From the design category only these two; the rest is mostly noise.
+       PMD reports at reportLevel and above, so 16 allows 15: the same limit as the client's
+       sonarjs/cognitive-complexity. -->
+  <rule ref="category/java/design.xml/CognitiveComplexity">
+    <properties>
+      <property name="reportLevel" value="16"/>
+    </properties>
+  </rule>
+  <rule ref="category/java/design.xml/GodClass"/>
+
+  <!-- Ratchet for the methods that suppress CognitiveComplexity: the same check under another name, so
+       those suppressions don't silence it. Set just above today's worst (34), it stops them growing
+       further. TODO: lower it as they are split, and delete it once no suppressions are left. -->
+  <rule name="CognitiveComplexityCeiling"
+        language="java"
+        class="net.sourceforge.pmd.lang.java.rule.design.CognitiveComplexityRule"
+        message="The {0} ''{1}'' has a cognitive complexity of {2}, above the ceiling for suppressed methods; split it instead of adding to it.">
+    <description>Upper bound for methods that suppress CognitiveComplexity.</description>
+    <priority>3</priority>
+    <properties>
+      <property name="reportLevel" value="35"/>
+    </properties>
+  </rule>
+
 </ruleset>

@@ -141,6 +141,16 @@
         "io.github.bonigarcia:webdrivermanager"
       ],
       "groupName": "Selenium"
+    },
+    {
+      "description": "A minor bump of a 0.x package may break things, so those wait for a review. Ungrouped, because one update that can't automerge would hold back its whole group. Keep this rule last: it overrides the ones above",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchCurrentVersion": "/^0/",
+      "automerge": false,
+      "groupName": null
     }
   ]
 }

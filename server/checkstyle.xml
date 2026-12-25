@@ -13,7 +13,7 @@
   <module name="FileLength"><property name="id" value="FileLength"/><property name="max" value="200"/></module>
   <module name="FileLength"><property name="id" value="FileLength-ConfigurableGameStyleFactory"/><property name="max" value="999"/></module>
   <module name="FileLength"><property name="id" value="FileLength-StandardTurnRules"/><property name="max" value="761"/></module>
-  <module name="FileLength"><property name="id" value="FileLength-GameSession"/><property name="max" value="485"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-GameSession"/><property name="max" value="484"/></module>
   <module name="FileLength"><property name="id" value="FileLength-GameStateMapper"/><property name="max" value="391"/></module>
   <module name="FileLength"><property name="id" value="FileLength-BotDecider"/><property name="max" value="378"/></module>
   <module name="FileLength"><property name="id" value="FileLength-CellCrosser"/><property name="max" value="315"/></module>

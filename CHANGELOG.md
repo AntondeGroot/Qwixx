@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.2](https://github.com/AntondeGroot/Qwixx/compare/v2.1.1...v2.1.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **client:** stop buttons staying enlarged after a tap, and lint the … ([263416a](https://github.com/AntondeGroot/Qwixx/commit/263416acf24b7e2b1c5054bd9833ab2cb65b91de))
+* **client:** stop buttons staying enlarged after a tap, and lint the styles ([749eb23](https://github.com/AntondeGroot/Qwixx/commit/749eb23eaec08ef74d9fac42cc08769fe62ad810))
+
 ## [2.1.1](https://github.com/AntondeGroot/Qwixx/compare/v2.1.0...v2.1.1) (2026-12-24)
 
 

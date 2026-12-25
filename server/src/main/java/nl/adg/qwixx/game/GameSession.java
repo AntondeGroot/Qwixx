@@ -40,7 +40,8 @@ import nl.adg.qwixx.state.TurnPhase;
 import nl.adg.qwixx.state.TurnState;
 
 // `rules` and `state` are populated in start()/restart(), not the constructor.
-@SuppressWarnings("NullAway.Init")
+// TODO: does too much; split it by concept and drop the suppression.
+@SuppressWarnings({"NullAway.Init", "PMD.GodClass"})
 public class GameSession {
 
     /** A bot "thinks" for a random spell in this range before rolling, so its turn feels human. */

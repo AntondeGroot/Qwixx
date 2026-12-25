@@ -118,6 +118,8 @@ public class GameSettings {
         public Builder botCount(int v)                     { this.botCount = v; return this; }
         public Builder botStrategy(BotStrategy v)          { this.botStrategy = v; return this; }
         public Builder botProfiles(List<BotProfile> v)    { this.botProfiles = List.copyOf(v); return this; }
+        // TODO: complexity 18; split it to 15 or less and drop the suppression.
+        @SuppressWarnings("PMD.CognitiveComplexity")
         public GameSettings build() {
             if (randomOrder && bigPoints) {
                 throw new IllegalArgumentException(

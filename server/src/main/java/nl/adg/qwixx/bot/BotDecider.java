@@ -111,6 +111,8 @@ public class BotDecider {
      * where the second bonus is only counted when it's negative (i.e. beneficial).
      * Same-row pairs are adjusted for the gap/previousSkips change caused by the first cross.
      */
+    // TODO: complexity 34; split it to 15 or less and drop the suppression.
+    @SuppressWarnings("PMD.CognitiveComplexity")
     private static GameAction decideTwoMove(GameState state, UUID botId,
                                              List<GameAction> usable, int center, BotProfile profile) {
         List<CrossCellAction> wwOptions = usable.stream()
@@ -164,6 +166,8 @@ public class BotDecider {
     }
 
     /** Greedy single-move decision — used for passive players and the second move of a turn. */
+    // TODO: complexity 34; split it to 15 or less and drop the suppression.
+    @SuppressWarnings("PMD.CognitiveComplexity")
     private static GameAction decideSingleMove(GameState state, UUID botId,
                                                List<GameAction> usable, boolean isPassive,
                                                int center, BotProfile profile) {

@@ -33,6 +33,8 @@ import nl.adg.qwixx.state.SheetProgress;
 import nl.adg.qwixx.state.TurnPhase;
 import nl.adg.qwixx.state.TurnState;
 
+// TODO: does too much; split it by concept and drop the suppression.
+@SuppressWarnings("PMD.GodClass")
 class GameStateMapper {
 
     private GameStateMapper() {}
@@ -72,7 +74,8 @@ class GameStateMapper {
     }
 
     @Nullable
-    @SuppressWarnings("PMD.ReturnEmptyCollectionRatherThanNull")
+    // TODO: complexity 28; split it to 15 or less and drop the suppression.
+    @SuppressWarnings({"PMD.ReturnEmptyCollectionRatherThanNull", "PMD.CognitiveComplexity"})
     private static Map<String, List<AvailableMoveDto>> mapAvailableMoves(
             GameState state, GameSession session) {
         if (state.turnState() == null || state.gameOver()) return null;

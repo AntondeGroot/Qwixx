@@ -28,7 +28,6 @@ import nl.adg.qwixx.generated.model.RestartGameRequestDto;
 import nl.adg.qwixx.generated.model.ScoreCardDto;
 import nl.adg.qwixx.generated.model.StartGameRequestDto;
 import nl.adg.qwixx.rules.ScoreCard;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -41,17 +40,18 @@ public class GamesApiDelegateImpl implements GamesApiDelegate {
     /** How long the initial bot-turn runner waits for a client to subscribe before rolling anyway. */
     private static final long SUBSCRIBER_WAIT_MS = 5_000;
 
-    @Autowired
-    private SseEmitterRegistry sseRegistry;
+    private final SseEmitterRegistry sseRegistry;
+    private final LobbyController lobbyController;
+    private final GameFinishedNotifier gameFinishedNotifier;
+    private final BotTurnDriver botDriver;
 
-    @Autowired
-    private LobbyController lobbyController;
-
-    @Autowired
-    private GameFinishedNotifier gameFinishedNotifier;
-
-    @Autowired
-    private BotTurnDriver botDriver;
+    public GamesApiDelegateImpl(SseEmitterRegistry sseRegistry, LobbyController lobbyController,
+            GameFinishedNotifier gameFinishedNotifier, BotTurnDriver botDriver) {
+        this.sseRegistry = sseRegistry;
+        this.lobbyController = lobbyController;
+        this.gameFinishedNotifier = gameFinishedNotifier;
+        this.botDriver = botDriver;
+    }
 
     @Override
     public ResponseEntity<CreateNewGame201ResponseDto> createNewGame(NewGameRequestDto req) {

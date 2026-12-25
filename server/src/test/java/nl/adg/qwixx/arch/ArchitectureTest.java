@@ -9,7 +9,6 @@ import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_
 import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
 import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
-import static com.tngtech.archunit.library.freeze.FreezingArchRule.freeze;
 
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.core.importer.Location;
@@ -117,13 +116,8 @@ class ArchitectureTest {
     @ArchTest
     static final ArchRule nothingUsesJavaUtilLogging = NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
 
-    // This frozen rule already had violations when it was added. Those are listed in
-    // src/test/archunit_store and only new ones fail; a fixed one leaves the list by itself, so commit
-    // that change. as() keeps the name the list is stored under the same when ArchUnit rewords the rule.
-    // TODO: once the list is empty, drop the freeze() and the archunit_store folder.
     @ArchTest
-    static final ArchRule nothingUsesFieldInjection =
-            freeze(NO_CLASSES_SHOULD_USE_FIELD_INJECTION.as("no classes should use field injection"));
+    static final ArchRule nothingUsesFieldInjection = NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
 
     private static ArchRule isALeaf(String packageIdentifier) {
         return noClasses()

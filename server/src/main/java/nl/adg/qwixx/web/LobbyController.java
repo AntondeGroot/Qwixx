@@ -8,7 +8,6 @@ import nl.adg.qwixx.game.GameRegistry;
 import nl.adg.qwixx.game.GameSession;
 import nl.adg.qwixx.game.exception.SessionNotFoundException;
 import nl.adg.qwixx.game.options.GameOptionCatalog;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,10 +29,13 @@ public class LobbyController {
     record LobbyState(List<PlayerEntry> players, Map<String, Object> proposedOptions, int maxPlayers) {}
     record PlayerEntry(String id, String name) {}
 
-    @Autowired
-    private SseEmitterRegistry sseRegistry;
-
     static final String LOBBY_PREFIX = "lobby:";
+
+    private final SseEmitterRegistry sseRegistry;
+
+    public LobbyController(SseEmitterRegistry sseRegistry) {
+        this.sseRegistry = sseRegistry;
+    }
 
     @GetMapping("/{sessionId}/lobby")
     public ResponseEntity<LobbyState> getLobby(@PathVariable String sessionId) {

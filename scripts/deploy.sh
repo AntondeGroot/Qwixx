@@ -57,7 +57,7 @@ echo "🔨 Linting OpenAPI spec and regenerating the client API..."
 (cd client && npm run lint:openapi && npm run generate)
 
 echo "🔨 Linting client..."
-(cd client && npm run lint)
+(cd client && npm run lint && npm run lint:styles)
 
 echo "🔨 Running client unit tests..."
 (cd client && npx ng test --watch=false)

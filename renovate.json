@@ -65,6 +65,8 @@
         "angular-eslint",
         "typescript-eslint",
         "prettier",
+        "stylelint",
+        "stylelint-config-*",
         "@redocly/cli"
       ],
       "groupName": "client lint tooling"

@@ -105,10 +105,12 @@
   color: white;
 }
 
-.btn-primary:hover {
-  background: #2e7d32;
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: #2e7d32;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
 }
 
 .btn-secondary {
@@ -117,10 +119,12 @@
   border: 1px solid #d0d0d0;
 }
 
-.btn-secondary:hover {
-  background: #e8e8e8;
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background: #e8e8e8;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
 }
 
 /* Passing on a row closure gives up your turn and lets the row close — the costly choice of the
@@ -131,8 +135,10 @@
   background: #d32f2f;
 }
 
-.btn.btn-notification-pass:hover {
-  background: #b71c1c;
+@media (hover: hover) and (pointer: fine) {
+  .btn.btn-notification-pass:hover {
+    background: #b71c1c;
+  }
 }
 
 .btn:active {

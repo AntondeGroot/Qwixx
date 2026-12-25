@@ -508,8 +508,10 @@
   cursor: pointer;
   transition: transform 0.15s;
 }
-.btn:hover {
-  transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: scale(1.04);
+  }
 }
 .btn-primary {
   background: gold;
@@ -524,9 +526,11 @@
   color: rgba(255, 255, 255, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-.btn-ghost:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.5);
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+  }
 }
 
 /* ── Sticky action bar (appears after winner modal is dismissed) ── */

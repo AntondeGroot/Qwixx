@@ -157,9 +157,11 @@
     transform 0.1s;
 }
 
-.btn-roll:hover:not(:disabled) {
-  background: #0d47a1;
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .btn-roll:hover:not(:disabled) {
+    background: #0d47a1;
+    transform: scale(1.06);
+  }
 }
 
 .btn-roll:disabled {
@@ -207,9 +209,11 @@
     transform 0.1s;
 }
 
-.btn-punishment:hover:not(:disabled) {
-  background: #b71c1c;
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .btn-punishment:hover:not(:disabled) {
+    background: #b71c1c;
+    transform: scale(1.06);
+  }
 }
 
 .btn-punishment:disabled {
@@ -243,9 +247,11 @@
     transform 0.1s;
 }
 
-.btn-confirm:hover {
-  background: #388e3c;
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .btn-confirm:hover {
+    background: #388e3c;
+    transform: scale(1.06);
+  }
 }
 
 .btn-pass-arrow {
@@ -266,9 +272,11 @@
     transform 0.1s;
 }
 
-.btn-pass-arrow:hover {
-  background: #f57f17;
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .btn-pass-arrow:hover {
+    background: #f57f17;
+    transform: scale(1.06);
+  }
 }
 
 .confirm-check-icon {
@@ -416,9 +424,11 @@ h2 {
   cursor: pointer;
 }
 
-.punishment-box.clickable:hover {
-  transform: scale(1.25) translateY(-3px);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  .punishment-box.clickable:hover {
+    transform: scale(1.25) translateY(-3px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
 }
 
 @keyframes golden-glow {
@@ -452,10 +462,12 @@ h2 {
   animation: btn-sent-pulse 1.15s ease-in-out infinite;
 }
 
-.btn-confirm.sent:hover,
-.btn-pass-arrow.sent:hover {
-  background: #aab4bc;
-  transform: none;
+@media (hover: hover) and (pointer: fine) {
+  .btn-confirm.sent:hover,
+  .btn-pass-arrow.sent:hover {
+    background: #aab4bc;
+    transform: none;
+  }
 }
 
 .btn-confirm.sent .confirm-check-icon,

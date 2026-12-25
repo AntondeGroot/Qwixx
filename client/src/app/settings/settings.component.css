@@ -80,9 +80,11 @@ label {
     color 0.15s;
 }
 
-.btn-random:hover {
-  background: #1565c0;
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .btn-random:hover {
+    background: #1565c0;
+    color: #fff;
+  }
 }
 
 .btn-random-icon {

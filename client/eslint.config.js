@@ -47,7 +47,7 @@ module.exports = defineConfig([
       '@typescript-eslint/prefer-readonly': 'error',
       '@typescript-eslint/no-floating-promises': 'error',
       'no-console': ['error', { allow: ['warn', 'error'] }],
-      eqeqeq: ['error', 'always', { null: 'ignore' }],
+      'eqeqeq': ['error', 'always', { null: 'ignore' }],
       // God-object / size caps — stop a class growing one harmless method at a time. Adopted as a
       // ratchet: files already over the cap get a per-file override pinned at their current counted
       // size (see the overrides at the bottom), so they can only shrink, never grow. Specs are

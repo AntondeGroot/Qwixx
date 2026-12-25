@@ -31,4 +31,6 @@ yarn-error.log*
 .idea/
 /client/node_modules/
 server/target/
+# IntelliJ's own build output
+/out/
 /target/

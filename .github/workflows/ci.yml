@@ -148,7 +148,9 @@ jobs:
       - name: Run mutation coverage
         # test-compile (under the mutation profile → Java 22 bytecode for PIT's ASM) must run first;
         # invoked alone, pitest:mutationCoverage finds no compiled classes on a fresh checkout.
-        run: mvn -Pmutation clean test-compile pitest:mutationCoverage --batch-mode --no-transfer-progress
+        # The plugin's full name: for the shorthand `pitest:`, Maven asks Central what it stands for on
+        # every run, and Central answers CI runners with 429 (Too Many Requests).
+        run: mvn -Pmutation clean test-compile org.pitest:pitest-maven:mutationCoverage --batch-mode --no-transfer-progress
         working-directory: server
 
   # The only check the branch ruleset requires, so jobs can be added or renamed without editing it.

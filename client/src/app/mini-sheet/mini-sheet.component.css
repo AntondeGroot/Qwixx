@@ -28,6 +28,14 @@
   gap: 3px;
 }
 
+.mini-cell {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  position: relative;
+}
+
 /* Color bands */
 .mini-row[data-color='RED'] .mini-cell {
   background: #d32f2f;
@@ -81,14 +89,6 @@
    columns from the top, keeping the primaries on the same line as the other rows' cells. */
 .mini-row.mini-row-double {
   align-items: flex-start;
-}
-
-.mini-cell {
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  flex-shrink: 0;
-  position: relative;
 }
 
 /* The twin below a primary: smaller and hollow, the same ~0.6 scale the board draws it at. */
@@ -202,7 +202,7 @@
 .mini-closing-divider {
   width: 1.5px;
   align-self: stretch;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgb(0 0 0 / 20%);
   flex-shrink: 0;
   border-radius: 1px;
   margin: 0 1px;
@@ -218,7 +218,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgb(255 255 255 / 82%);
   border-radius: inherit;
 }
 

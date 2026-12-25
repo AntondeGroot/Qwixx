@@ -9,7 +9,7 @@ form {
   background: white;
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -54,7 +54,7 @@ label {
   background: #1565c0;
   padding: 5px 14px;
   border-radius: 999px;
-  box-shadow: 0 1px 3px rgba(21, 101, 192, 0.35);
+  box-shadow: 0 1px 3px rgb(21 101 192 / 35%);
 }
 
 /* Rerolls the sheet variant. Outlined rather than solid so it reads as secondary to the
@@ -202,10 +202,9 @@ p {
 /* ── Option header: label + chip side by side ── */
 .option-header {
   display: flex;
-  flex-direction: row;
+  flex-flow: row wrap;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
 /* ── Option chips ── */
@@ -226,26 +225,26 @@ p {
 }
 
 .opt-chip-track--red {
-  background: rgba(211, 47, 47, 0.12);
+  background: rgb(211 47 47 / 12%);
 }
 .opt-chip-track--yellow {
-  background: rgba(249, 168, 37, 0.15);
+  background: rgb(249 168 37 / 15%);
 }
 .opt-chip-track--green {
-  background: rgba(56, 142, 60, 0.12);
+  background: rgb(56 142 60 / 12%);
 }
 .opt-chip-track--orange {
-  background: rgba(230, 81, 0, 0.1);
+  background: rgb(230 81 0 / 10%);
 }
 .opt-chip-track--purple {
-  background: rgba(123, 31, 162, 0.08);
+  background: rgb(123 31 162 / 8%);
 }
 
 .opt-cell {
   width: 20px;
   height: 20px;
   border-radius: 3px;
-  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  border: 1.5px solid rgb(0 0 0 / 15%);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -311,7 +310,7 @@ p {
   position: absolute;
   inset: 2px;
   border-radius: 50%;
-  border: 1px dashed rgba(0, 0, 0, 0.6);
+  border: 1px dashed rgb(0 0 0 / 60%);
 }
 
 /* Bonus A: bonus-bar cells, each with the same gold ring as the bonus boxes on the board. */
@@ -324,7 +323,7 @@ p {
   inset: 2px;
   border-radius: 2px;
   border: 1.5px solid #ffcf3f;
-  box-shadow: inset 0 0 0 1px rgba(90, 60, 0, 0.5);
+  box-shadow: inset 0 0 0 1px rgb(90 60 0 / 50%);
 }
 
 /* Bonus B: the five strip symbols — silver triangle/plus/shield marks with their B&W corner chips. */
@@ -385,23 +384,19 @@ p {
     #fff 53%,
     color-mix(in srgb, var(--db) 55%, #fff) 53%
   );
-  border-color: rgba(0, 0, 0, 0.15);
+  border-color: rgb(0 0 0 / 15%);
 }
 
 /* Variant chooser: an inline pill slider (label left, slider right) so both variants read at a
    glance and switching feels like sliding a thumb between them, rather than opening a dropdown. */
 div.option-variant {
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
   align-items: center;
   gap: 10px 12px;
 }
 div.option-variant .option-header {
   flex: 1;
   margin: 0;
-}
-div.option-variant .variant-toggle {
-  flex: 0 0 auto;
 }
 div.option-variant .option-desc {
   flex-basis: 100%;
@@ -418,6 +413,9 @@ div.option-variant .option-desc {
   border: 1px solid #dce1ea;
   border-radius: 999px;
 }
+div.option-variant .variant-toggle {
+  flex: 0 0 auto;
+}
 
 /* The sliding thumb sits behind the labels and glides to the selected half. */
 .variant-thumb {
@@ -429,8 +427,8 @@ div.option-variant .option-desc {
   border-radius: 999px;
   background: #1565c0;
   box-shadow:
-    0 2px 6px rgba(21, 101, 192, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 2px 6px rgb(21 101 192 / 35%),
+    inset 0 1px 0 rgb(255 255 255 / 28%);
   transform: translateX(calc(var(--sel, 0) * 100%));
   transition: transform 0.26s cubic-bezier(0.34, 1.4, 0.5, 1);
 }
@@ -469,9 +467,8 @@ div.option-variant .option-desc {
    flex-direction:row is explicit to override the component-wide `div { flex-direction: column }`. */
 .int-pills {
   display: flex;
-  flex-direction: row;
+  flex-flow: row wrap;
   gap: 6px;
-  flex-wrap: wrap;
 }
 
 .int-pill {
@@ -495,7 +492,7 @@ div.option-variant .option-desc {
   background: #1565c0;
   border-color: #1565c0;
   color: #fff;
-  box-shadow: 0 2px 6px rgba(21, 101, 192, 0.35);
+  box-shadow: 0 2px 6px rgb(21 101 192 / 35%);
 }
 
 .int-pill:focus-visible {

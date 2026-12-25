@@ -22,7 +22,7 @@
 
 .player-card.active-turn {
   border-color: #f9a825;
-  box-shadow: 0 0 10px rgba(249, 168, 37, 0.35);
+  box-shadow: 0 0 10px rgb(249 168 37 / 35%);
 }
 
 /* ── Header row: avatar + name + active pip ──────────────────── */
@@ -49,7 +49,7 @@
 
 .player-card.active-turn .avatar {
   border-color: #f9a825;
-  box-shadow: 0 0 6px rgba(249, 168, 37, 0.5);
+  box-shadow: 0 0 6px rgb(249 168 37 / 50%);
 }
 
 .avatar img {
@@ -87,7 +87,7 @@
   border-radius: 50%;
   background: #f9a825;
   flex-shrink: 0;
-  box-shadow: 0 0 4px rgba(249, 168, 37, 0.8);
+  box-shadow: 0 0 4px rgb(249 168 37 / 80%);
 }
 
 .turn-done {
@@ -103,7 +103,7 @@
   font-weight: 700;
   color: white;
   line-height: 1;
-  box-shadow: 0 0 4px rgba(67, 160, 71, 0.6);
+  box-shadow: 0 0 4px rgb(67 160 71 / 60%);
 }
 
 /* ── Mini punishments ────────────────────────────────────────── */

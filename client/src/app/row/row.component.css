@@ -9,16 +9,16 @@
 }
 
 .row[data-color='RED'] {
-  background: rgba(211, 47, 47, 0.12);
+  background: rgb(211 47 47 / 12%);
 }
 .row[data-color='YELLOW'] {
-  background: rgba(249, 168, 37, 0.15);
+  background: rgb(249 168 37 / 15%);
 }
 .row[data-color='GREEN'] {
-  background: rgba(56, 142, 60, 0.12);
+  background: rgb(56 142 60 / 12%);
 }
 .row[data-color='BLUE'] {
-  background: rgba(21, 101, 192, 0.12);
+  background: rgb(21 101 192 / 12%);
 }
 
 .row.bonus-row {
@@ -28,15 +28,11 @@
   z-index: 1;
 }
 
-.bonus-lock-zone .lock-cell-placeholder {
-  height: 32px;
-}
-
 .row.closed::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgb(0 0 0 / 22%);
   border-radius: 10px;
   pointer-events: none;
 }
@@ -57,7 +53,7 @@
   width: 44px;
   height: 44px;
   border-radius: 6px;
-  border: 2px solid rgba(0, 0, 0, 0.15);
+  border: 2px solid rgb(0 0 0 / 15%);
   flex-shrink: 0;
 }
 
@@ -103,6 +99,10 @@
   visibility: hidden;
 }
 
+.bonus-lock-zone .lock-cell-placeholder {
+  height: 32px;
+}
+
 /* X-Change row: purple track behind the diamond cells */
 /* Width is set dynamically via [style.width] in the template: 48×cellCount+60 px */
 /* Standard (9 cells) = 492px, Longo (13 cells) = 684px */
@@ -129,7 +129,7 @@
 }
 
 /* Cells sit above the purple track */
-.row.xchange-row app-cell {
+.xchange-row app-cell {
   position: relative;
   z-index: 1;
 }
@@ -142,7 +142,7 @@
   /* Drop-shadow only — no white outline — so it reads as a separator, not a label */
   text-shadow:
     0 3px 0 #8b3000,
-    0 5px 8px rgba(60, 15, 0, 0.45);
+    0 5px 8px rgb(60 15 0 / 45%);
 }
 
 /* ── Lucky 15 row: outer row layout ─────────────────────────────────────── */
@@ -216,7 +216,7 @@
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  border: 2px solid rgba(0, 0, 0, 0.15);
+  border: 2px solid rgb(0 0 0 / 15%);
   overflow: hidden;
   flex-shrink: 0;
   background: var(--db-color);
@@ -248,8 +248,8 @@
 }
 .db-br {
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  background: rgba(255, 255, 255, 0.34);
-  color: rgba(0, 0, 0, 0.74);
+  background: rgb(255 255 255 / 34%);
+  color: rgb(0 0 0 / 74%);
 }
 /* Yellow's primary half is already light, so its text is dark too. */
 .double-b-cell[data-color='YELLOW'] .db-tl {
@@ -264,7 +264,7 @@
   background: linear-gradient(
     to bottom right,
     transparent calc(50% - 1.25px),
-    rgba(255, 255, 255, 0.9) 50%,
+    rgb(255 255 255 / 90%) 50%,
     transparent calc(50% + 1.25px)
   );
   pointer-events: none;
@@ -278,15 +278,15 @@
 /* Same glow language as the rest of the board: purple = colour-die move, cyan = white+white.
    Driven by db-clickable (a legal move that isn't already placed), not by pending marks. */
 .double-b-cell.db-clickable {
-  --glow-full: rgba(186, 66, 255, 0.95);
-  --glow-dim: rgba(186, 66, 255, 0.35);
-  --glow-mid: rgba(186, 66, 255, 0.55);
+  --glow-full: rgb(186 66 255 / 95%);
+  --glow-dim: rgb(186 66 255 / 35%);
+  --glow-mid: rgb(186 66 255 / 55%);
   animation: db-glow 1.4s ease-in-out infinite;
 }
 .double-b-cell.db-clickable.db-ww {
-  --glow-full: rgba(0, 229, 255, 0.95);
-  --glow-dim: rgba(0, 229, 255, 0.5);
-  --glow-mid: rgba(0, 229, 255, 0.75);
+  --glow-full: rgb(0 229 255 / 95%);
+  --glow-dim: rgb(0 229 255 / 50%);
+  --glow-mid: rgb(0 229 255 / 75%);
 }
 .double-b-cell:focus-visible {
   outline: 2px solid #fff;
@@ -350,7 +350,7 @@
   width: 26px;
   height: 26px;
   border-radius: 5px;
-  border: 2px solid rgba(0, 0, 0, 0.15);
+  border: 2px solid rgb(0 0 0 / 15%);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -379,7 +379,7 @@
    when a bonus looks for the next available cell. Wins over the [data-color] rules above. */
 .bonus-bar-cell.greyed-out[data-color] {
   background: #d6d6d6;
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: rgb(0 0 0 / 12%);
   opacity: 0.55;
 }
 
@@ -395,7 +395,7 @@
   inset: 2px;
   border-radius: 3px;
   border: 2px solid #ffcf3f;
-  box-shadow: inset 0 0 0 1px rgba(90, 60, 0, 0.5);
+  box-shadow: inset 0 0 0 1px rgb(90 60 0 / 50%);
   pointer-events: none;
 }
 

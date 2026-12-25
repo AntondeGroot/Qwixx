@@ -6,7 +6,7 @@
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  border: 2px solid rgba(0, 0, 0, 0.15);
+  border: 2px solid rgb(0 0 0 / 15%);
   user-select: none;
   overflow: visible;
   flex-shrink: 0;
@@ -84,7 +84,7 @@
 
 .cell.pending {
   border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.6);
+  border-color: rgb(255 255 255 / 60%);
   cursor: pointer;
 }
 
@@ -99,7 +99,7 @@
   position: absolute;
   inset: -1px;
   border-radius: 50%;
-  border: 3px solid rgba(20, 20, 20, 0.72);
+  border: 3px solid rgb(20 20 20 / 72%);
   pointer-events: none;
 }
 
@@ -111,8 +111,8 @@
   border-radius: 5px;
   border: 2.5px solid #ffcf3f;
   box-shadow:
-    inset 0 0 0 1px rgba(90, 60, 0, 0.55),
-    0 0 0 1px rgba(90, 60, 0, 0.35);
+    inset 0 0 0 1px rgb(90 60 0 / 55%),
+    0 0 0 1px rgb(90 60 0 / 35%);
   pointer-events: none;
 }
 
@@ -131,17 +131,17 @@
 /* All clickable cells share one animation; colour is set per-type via custom properties */
 .cell.clickable {
   cursor: pointer;
-  --glow-full: rgba(186, 66, 255, 0.95);
-  --glow-dim: rgba(186, 66, 255, 0.35);
-  --glow-mid: rgba(186, 66, 255, 0.55);
+  --glow-full: rgb(186 66 255 / 95%);
+  --glow-dim: rgb(186 66 255 / 35%);
+  --glow-mid: rgb(186 66 255 / 55%);
   animation: pulse-glow 1.4s ease-in-out infinite;
 }
 
 /* White+white cells: swap the glow colour to cyan, keep the same animation */
 .cell.clickable.ww {
-  --glow-full: rgba(0, 229, 255, 0.95);
-  --glow-dim: rgba(0, 229, 255, 0.5);
-  --glow-mid: rgba(0, 229, 255, 0.75);
+  --glow-full: rgb(0 229 255 / 95%);
+  --glow-dim: rgb(0 229 255 / 50%);
+  --glow-mid: rgb(0 229 255 / 75%);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -179,7 +179,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.45) 0%, transparent 55%);
+  background: radial-gradient(circle at 38% 32%, rgb(255 255 255 / 45%) 0%, transparent 55%);
   pointer-events: none;
 }
 
@@ -199,18 +199,18 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  --glow-full: rgba(186, 66, 255, 0.95);
-  --glow-dim: rgba(186, 66, 255, 0.35);
-  --glow-mid: rgba(186, 66, 255, 0.55);
+  --glow-full: rgb(186 66 255 / 95%);
+  --glow-dim: rgb(186 66 255 / 35%);
+  --glow-mid: rgb(186 66 255 / 55%);
   animation: pulse-glow 1.4s ease-in-out infinite;
   pointer-events: none;
   z-index: 3;
 }
 
 :host.host-big-points-clickable.host-ww::after {
-  --glow-full: rgba(0, 229, 255, 0.95);
-  --glow-dim: rgba(0, 229, 255, 0.5);
-  --glow-mid: rgba(0, 229, 255, 0.75);
+  --glow-full: rgb(0 229 255 / 95%);
+  --glow-dim: rgb(0 229 255 / 50%);
+  --glow-mid: rgb(0 229 255 / 75%);
 }
 
 /* X-Change diamond cells */
@@ -269,9 +269,9 @@
 
 :host.host-xchange-clickable .cell.x-change-cell {
   animation: pulse-glow 1.4s ease-in-out infinite;
-  --glow-full: rgba(0, 229, 255, 0.95);
-  --glow-dim: rgba(0, 229, 255, 0.5);
-  --glow-mid: rgba(0, 229, 255, 0.75);
+  --glow-full: rgb(0 229 255 / 95%);
+  --glow-dim: rgb(0 229 255 / 50%);
+  --glow-mid: rgb(0 229 255 / 75%);
 }
 
 /* ── Lucky Number cells: orange diamond (rotated square) ─────────────────────── */
@@ -305,7 +305,7 @@
   transform: rotate(-45deg);
   font-size: 24px;
   color: white;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 40%);
 }
 
 /* Glow on clickable lucky-number cells — always cyan (white+white path) */
@@ -316,15 +316,15 @@
 
 :host.host-lucky-number-clickable .cell.lucky-number-cell {
   animation: pulse-glow 1.4s ease-in-out infinite;
-  --glow-full: rgba(0, 229, 255, 0.95);
-  --glow-dim: rgba(0, 229, 255, 0.5);
-  --glow-mid: rgba(0, 229, 255, 0.75);
+  --glow-full: rgb(0 229 255 / 95%);
+  --glow-dim: rgb(0 229 255 / 50%);
+  --glow-mid: rgb(0 229 255 / 75%);
 }
 
 :host.host-lucky-number-ww .cell.lucky-number-cell {
-  --glow-full: rgba(0, 229, 255, 0.95);
-  --glow-dim: rgba(0, 229, 255, 0.5);
-  --glow-mid: rgba(0, 229, 255, 0.75);
+  --glow-full: rgb(0 229 255 / 95%);
+  --glow-dim: rgb(0 229 255 / 50%);
+  --glow-mid: rgb(0 229 255 / 75%);
 }
 
 /* ── Lucky Cross cells: ~75% the width of a regular cell ─────────────────────── */
@@ -347,9 +347,9 @@
 
 :host.host-lucky-cross-clickable .cell.lucky-number-cell {
   animation: pulse-glow 1.4s ease-in-out infinite;
-  --glow-full: rgba(0, 229, 255, 0.95);
-  --glow-dim: rgba(0, 229, 255, 0.5);
-  --glow-mid: rgba(0, 229, 255, 0.75);
+  --glow-full: rgb(0 229 255 / 95%);
+  --glow-dim: rgb(0 229 255 / 50%);
+  --glow-mid: rgb(0 229 255 / 75%);
 }
 
 /* ── Bonus B marks: gold background shape + corner chip ─────────────────────── */
@@ -358,10 +358,8 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-}
 
-/* A slightly finer rim than the standalone shield's, so it does not crowd the number it sits behind. */
-.bb-mark {
+  /* A slightly finer rim than the standalone shield's, so it does not crowd the number it sits behind. */
   --silver-stroke-width: 2.4;
 }
 
@@ -395,7 +393,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 30%);
   pointer-events: none;
 }
 

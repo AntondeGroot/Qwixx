@@ -1,10 +1,7 @@
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  inset: 0;
+  background: rgb(0 0 0 / 50%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,7 +11,7 @@
 .modal-content {
   background: white;
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
   max-width: 500px;
   width: 90%;
   overflow: hidden;
@@ -50,7 +47,7 @@
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  border: 2px solid rgba(0, 0, 0, 0.15);
+  border: 2px solid rgb(0 0 0 / 15%);
   flex-shrink: 0;
 }
 
@@ -109,7 +106,7 @@
   .btn-primary:hover {
     background: #2e7d32;
     transform: translateY(-2px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
   }
 }
 
@@ -123,7 +120,7 @@
   .btn-secondary:hover {
     background: #e8e8e8;
     transform: translateY(-2px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
   }
 }
 
@@ -169,7 +166,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .modal-content {
     width: 95%;
   }

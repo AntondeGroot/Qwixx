@@ -26,7 +26,7 @@
   font-weight: 700;
   cursor: pointer;
   letter-spacing: 0.02em;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -100,7 +100,7 @@ section {
   background: white;
   border-radius: 12px;
   padding: 20px 24px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 7%);
 }
 
 h2 {
@@ -146,13 +146,13 @@ p {
 /* Coloured underlines for WW / WC terms in the turns explanation */
 :host ::ng-deep strong.ww {
   text-decoration: underline;
-  text-decoration-color: rgba(0, 229, 255, 0.9);
+  text-decoration-color: rgb(0 229 255 / 90%);
   text-decoration-thickness: 3px;
   text-underline-offset: 4px;
 }
 :host ::ng-deep strong.wc {
   text-decoration: underline;
-  text-decoration-color: rgba(186, 66, 255, 0.9);
+  text-decoration-color: rgb(186 66 255 / 90%);
   text-decoration-thickness: 3px;
   text-underline-offset: 4px;
 }
@@ -205,15 +205,15 @@ ul.conditions {
 }
 
 .demo-ww {
-  --glow-full: rgba(0, 229, 255, 0.95);
-  --glow-dim: rgba(0, 229, 255, 0.5);
-  --glow-mid: rgba(0, 229, 255, 0.75);
+  --glow-full: rgb(0 229 255 / 95%);
+  --glow-dim: rgb(0 229 255 / 50%);
+  --glow-mid: rgb(0 229 255 / 75%);
 }
 
 .demo-wc {
-  --glow-full: rgba(186, 66, 255, 0.95);
-  --glow-dim: rgba(186, 66, 255, 0.35);
-  --glow-mid: rgba(186, 66, 255, 0.55);
+  --glow-full: rgb(186 66 255 / 95%);
+  --glow-dim: rgb(186 66 255 / 35%);
+  --glow-mid: rgb(186 66 255 / 55%);
 }
 
 .or-text {
@@ -256,7 +256,7 @@ ul.conditions {
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  border: 2px solid rgba(0, 0, 0, 0.15);
+  border: 2px solid rgb(0 0 0 / 15%);
   color: white;
   display: flex;
   align-items: center;
@@ -306,7 +306,7 @@ ul.conditions {
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  border: 2px solid rgba(0, 0, 0, 0.15);
+  border: 2px solid rgb(0 0 0 / 15%);
   display: flex;
   align-items: center;
   justify-content: center;

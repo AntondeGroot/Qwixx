@@ -3,12 +3,6 @@
   padding: 16px;
 }
 
-/* zoom is applied in any orientation — applyMobileScale() sets --mobile-scale
-   whenever the board content overflows the viewport (portrait or landscape). */
-.board-layout {
-  zoom: var(--mobile-scale, 1);
-}
-
 @media (orientation: portrait) {
   :host {
     position: fixed;
@@ -23,6 +17,9 @@
 }
 
 .board-layout {
+  /* zoom is applied in any orientation — applyMobileScale() sets --mobile-scale
+     whenever the board content overflows the viewport (portrait or landscape). */
+  zoom: var(--mobile-scale, 1);
   display: grid;
   grid-template-columns: 200px auto 100px;
   gap: 16px;
@@ -109,7 +106,7 @@
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid rgb(0 0 0 / 15%);
   flex-shrink: 0;
 }
 
@@ -309,7 +306,7 @@ section {
 
 section.current-player {
   border-color: #1565c0;
-  box-shadow: 0 2px 10px rgba(21, 101, 192, 0.2);
+  box-shadow: 0 2px 10px rgb(21 101 192 / 20%);
 }
 
 h2 {
@@ -395,8 +392,7 @@ h2 {
 .punishment-track {
   grid-row: 1;
   grid-column: 1;
-  justify-self: end;
-  align-self: start;
+  place-self: start end;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -427,7 +423,7 @@ h2 {
 @media (hover: hover) and (pointer: fine) {
   .punishment-box.clickable:hover {
     transform: scale(1.25) translateY(-3px);
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 3px 6px rgb(0 0 0 / 20%);
   }
 }
 
@@ -437,7 +433,7 @@ h2 {
     filter: none;
   }
   50% {
-    filter: drop-shadow(0 0 8px rgba(249, 168, 37, 0.85));
+    filter: drop-shadow(0 0 8px rgb(249 168 37 / 85%));
   }
 }
 
@@ -548,8 +544,8 @@ a {
   gap: 1px;
   height: 30px;
   min-width: 30px;
-  padding: 0 0px;
-  border: 2px solid rgba(0, 0, 0, 0.45);
+  padding: 0;
+  border: 2px solid rgb(0 0 0 / 45%);
   border-radius: 6px;
   line-height: 1;
 }
@@ -574,7 +570,7 @@ a {
 .legend-lock-cell {
   width: 30px;
   height: 30px;
-  border: 2.5px dashed rgba(0, 0, 0, 0.55);
+  border: 2.5px dashed rgb(0 0 0 / 55%);
   border-radius: 6px;
 }
 
@@ -708,7 +704,7 @@ a {
   display: inline-block;
   font-weight: 900;
   color: #1e7d54;
-  background: rgba(30, 125, 84, 0.14);
+  background: rgb(30 125 84 / 14%);
   border-radius: 5px;
   padding: 0 5px;
   animation: pl-pop 0.45s ease-out;

@@ -22,20 +22,5 @@ export default {
     'custom-property-empty-line-before': null,
     'declaration-empty-line-before': null,
     'rule-empty-line-before': null,
-
-    // ── Ratchet ──────────────────────────────────────────────────────────────
-    // Broken by existing code when Stylelint was added (count in brackets). Turn them on one at a time.
-    // TODO: rgba(0, 0, 0, 0.5) → rgb(0 0 0 / 50%); `stylelint --fix` does all three (125 each).
-    'alpha-value-notation': null,
-    'color-function-alias-notation': null,
-    'color-function-notation': null,
-    // TODO: these can change which style wins, so check the result on screen (5 and 2).
-    'no-descending-specificity': null,
-    'no-duplicate-selectors': null,
-    // TODO: small, also fixable with `--fix` (6, 2, 1, 1).
-    'declaration-block-no-redundant-longhand-properties': null,
-    'color-hex-length': null,
-    'length-zero-no-unit': null,
-    'media-feature-range-notation': null,
   },
 };

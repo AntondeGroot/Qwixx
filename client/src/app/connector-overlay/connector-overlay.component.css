@@ -19,7 +19,7 @@
 
 /* A dashed grey column line between the two linked cells. */
 .connector-overlay line {
-  stroke: rgba(0, 0, 0, 0.5);
+  stroke: rgb(0 0 0 / 50%);
   stroke-width: 3;
   stroke-dasharray: 5 5;
 }

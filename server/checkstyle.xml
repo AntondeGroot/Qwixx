@@ -5,6 +5,22 @@
 <module name="Checker">
   <property name="severity" value="error"/>
 
+  <!-- Length limits: 200 lines per file, 25 per method; the client has the same kind of limits in
+       eslint.config.js. Files that were already over have a limit of their own at the size they had, so
+       they can only shrink. checkstyle-suppressions.xml ties each of those to its file.
+       TODO: lower a number when its file shrinks. Once it is under the general limit, delete it here and
+       its two mentions in checkstyle-suppressions.xml. -->
+  <module name="FileLength"><property name="id" value="FileLength"/><property name="max" value="200"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-ConfigurableGameStyleFactory"/><property name="max" value="999"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-StandardTurnRules"/><property name="max" value="761"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-GameSession"/><property name="max" value="485"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-GameStateMapper"/><property name="max" value="391"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-BotDecider"/><property name="max" value="378"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-CellCrosser"/><property name="max" value="315"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-RowClosureEvaluator"/><property name="max" value="273"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-GamesApiDelegateImpl"/><property name="max" value="260"/></module>
+  <module name="FileLength"><property name="id" value="FileLength-BotTrainer"/><property name="max" value="237"/></module>
+
   <module name="TreeWalker">
 
     <!-- Allow // NOCHECKSTYLE <RuleName> inline suppressions on the same line -->
@@ -13,6 +29,19 @@
       <property name="checkFormat" value="$1"/>
       <property name="influenceFormat" value="0"/>
     </module>
+
+    <!-- Not counting blank lines; for a file with its own limit, that is its longest method. -->
+    <module name="MethodLength"><property name="id" value="MethodLength"/><property name="max" value="25"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-GameSession"/><property name="max" value="59"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-GameStateMapper"/><property name="max" value="45"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-BotDecider"/><property name="max" value="42"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-GameSettings"/><property name="max" value="40"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-CellCrosser"/><property name="max" value="37"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-GameOptionCatalog"/><property name="max" value="34"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-StandardTurnRules"/><property name="max" value="29"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-BotTrainer"/><property name="max" value="29"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-ConfigurableGameStyleFactory"/><property name="max" value="26"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="id" value="MethodLength-BotSimulator"/><property name="max" value="26"/><property name="countEmpty" value="false"/></module>
 
     <!-- Naming conventions -->
     <module name="TypeName"/>

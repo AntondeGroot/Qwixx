@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!DOCTYPE suppressions PUBLIC
-    "-//Checkstyle//DTD SuppressionFilter Configuration 1.0//EN"
-    "https://checkstyle.org/dtds/suppressions_1_0.dtd">
+    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
 <suppressions>
   <!-- Generated sources -->
   <suppress files="[/\\]generated[/\\]" checks=".*"/>
@@ -23,4 +23,31 @@
   <!-- ArchUnit rules are camelCase static-final fields by convention so each reads as a sentence
        (and reports as a readable test name); UPPER_SNAKE would defeat that. -->
   <suppress files="ArchitectureTest\.java" checks="ConstantName"/>
+
+  <!-- Length limits don't apply to tests (long fixtures) or to the dev-only testapp. -->
+  <suppress files="[/\\](test|testapp)[/\\]" checks="FileLength|MethodLength"/>
+
+  <!-- Files with their own length limit skip the general one... -->
+  <suppress files="[/\\](ConfigurableGameStyleFactory|StandardTurnRules|GameSession|GameStateMapper|BotDecider|CellCrosser|RowClosureEvaluator|GamesApiDelegateImpl|BotTrainer)\.java$" id="FileLength"/>
+  <suppress files="[/\\](GameSession|GameStateMapper|BotDecider|GameSettings|CellCrosser|GameOptionCatalog|StandardTurnRules|BotTrainer|ConfigurableGameStyleFactory|BotSimulator)\.java$" id="MethodLength"/>
+  <!-- ...and each of those limits applies to that one file: every other file name is suppressed. -->
+  <suppress files="[/\\](?!ConfigurableGameStyleFactory\.java$)[^/\\]+$" id="FileLength-ConfigurableGameStyleFactory"/>
+  <suppress files="[/\\](?!StandardTurnRules\.java$)[^/\\]+$" id="FileLength-StandardTurnRules"/>
+  <suppress files="[/\\](?!GameSession\.java$)[^/\\]+$" id="FileLength-GameSession"/>
+  <suppress files="[/\\](?!GameStateMapper\.java$)[^/\\]+$" id="FileLength-GameStateMapper"/>
+  <suppress files="[/\\](?!BotDecider\.java$)[^/\\]+$" id="FileLength-BotDecider"/>
+  <suppress files="[/\\](?!CellCrosser\.java$)[^/\\]+$" id="FileLength-CellCrosser"/>
+  <suppress files="[/\\](?!RowClosureEvaluator\.java$)[^/\\]+$" id="FileLength-RowClosureEvaluator"/>
+  <suppress files="[/\\](?!GamesApiDelegateImpl\.java$)[^/\\]+$" id="FileLength-GamesApiDelegateImpl"/>
+  <suppress files="[/\\](?!BotTrainer\.java$)[^/\\]+$" id="FileLength-BotTrainer"/>
+  <suppress files="[/\\](?!GameSession\.java$)[^/\\]+$" id="MethodLength-GameSession"/>
+  <suppress files="[/\\](?!GameStateMapper\.java$)[^/\\]+$" id="MethodLength-GameStateMapper"/>
+  <suppress files="[/\\](?!BotDecider\.java$)[^/\\]+$" id="MethodLength-BotDecider"/>
+  <suppress files="[/\\](?!GameSettings\.java$)[^/\\]+$" id="MethodLength-GameSettings"/>
+  <suppress files="[/\\](?!CellCrosser\.java$)[^/\\]+$" id="MethodLength-CellCrosser"/>
+  <suppress files="[/\\](?!GameOptionCatalog\.java$)[^/\\]+$" id="MethodLength-GameOptionCatalog"/>
+  <suppress files="[/\\](?!StandardTurnRules\.java$)[^/\\]+$" id="MethodLength-StandardTurnRules"/>
+  <suppress files="[/\\](?!BotTrainer\.java$)[^/\\]+$" id="MethodLength-BotTrainer"/>
+  <suppress files="[/\\](?!ConfigurableGameStyleFactory\.java$)[^/\\]+$" id="MethodLength-ConfigurableGameStyleFactory"/>
+  <suppress files="[/\\](?!BotSimulator\.java$)[^/\\]+$" id="MethodLength-BotSimulator"/>
 </suppressions>

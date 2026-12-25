@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.3](https://github.com/AntondeGroot/Qwixx/compare/v2.1.2...v2.1.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ci:** stop asking Maven Central for things the build doesn't need ([f64ffbe](https://github.com/AntondeGroot/Qwixx/commit/f64ffbec1ac5e2310c15b618cc462e22d20042ed))
+
 ## [2.1.2](https://github.com/AntondeGroot/Qwixx/compare/v2.1.1...v2.1.2) (2026-12-25)
 
 

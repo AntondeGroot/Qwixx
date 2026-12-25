@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '../../environments/environment';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormRecord, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, Subscription } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateService } from '@ngx-translate/core';
@@ -31,6 +31,9 @@ import { BASE_VARIANT_KEY, pickRandomVariant } from './random-variant.util';
 // Qwixx seats at most 5 players total (humans + bots). Bots are added on top of the human
 // seats server-side, so this — not the room's human capacity — bounds how many bots may be added.
 const MAX_TOTAL_PLAYERS = 5;
+
+/** What an option's form field can hold; null is a number field the player has emptied. */
+type OptionValue = boolean | number | string | null;
 
 @Component({
   selector: 'app-settings',
@@ -104,7 +107,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
   /** Selects an enum option value (used by the Variant slider toggle). */
   setOption(key: string, value: string | number): void {
-    this.form.get(key)?.setValue(value);
+    this.control(key)?.setValue(value);
   }
 
   /**
@@ -116,9 +119,9 @@ export class SettingsComponent implements OnInit, OnDestroy {
   randomizeVariant(): void {
     const { base, extraMode } = pickRandomVariant(this.extraModeKeys());
 
-    this.form.get(BASE_VARIANT_KEY)?.setValue(base, { emitEvent: false });
+    this.control(BASE_VARIANT_KEY)?.setValue(base, { emitEvent: false });
     for (const key of this.extraModeKeys()) {
-      this.form.get(key)?.setValue(key === extraMode, { emitEvent: false });
+      this.control(key)?.setValue(key === extraMode, { emitEvent: false });
     }
 
     // The setValue calls above suppressed events so the form settles in one go. Re-enforce
@@ -131,7 +134,11 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
   /** Index of the currently-selected choice — drives the slider thumb's position. */
   variantIndex(opt: GameOption): number {
-    return Math.max(0, (opt.choices ?? []).indexOf(this.form.get(opt.key)?.value));
+    const selected = this.control(opt.key)?.value;
+    return Math.max(
+      0,
+      (opt.choices ?? []).findIndex((choice) => choice === selected),
+    );
   }
 
   // Suppress lobby → form updates while the player is actively editing
@@ -141,7 +148,13 @@ export class SettingsComponent implements OnInit, OnDestroy {
   readonly previewScale = signal(1);
   private previewResizeObserver?: ResizeObserver;
 
-  form!: FormGroup;
+  // A record rather than a group: the server decides which options exist.
+  form!: FormRecord<FormControl<OptionValue>>;
+
+  /** An option's form field. form.get() finds it but returns it untyped, hence this one cast. */
+  protected control(key: string): FormControl<OptionValue> | null {
+    return this.form.get(key) as FormControl<OptionValue> | null;
+  }
 
   readonly TypeEnum = GameOption.TypeEnum;
   readonly CategoryEnum = GameOption.CategoryEnum;
@@ -172,7 +185,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
   /** Re-types an option's string value (form default, or a URL/host override) to its declared type. */
   // The union return is the point: the value's type depends on the option's declared type.
   // eslint-disable-next-line sonarjs/function-return-type
-  private coerceOptionFromString(type: GameOption.TypeEnum | undefined, raw: string): boolean | number | string {
+  private coerceOptionFromString(type: GameOption.TypeEnum | undefined, raw: string): OptionValue {
     if (type === GameOption.TypeEnum.BOOLEAN) return raw === 'true';
     if (type === GameOption.TypeEnum.INTEGER) return Number(raw);
     return raw;
@@ -204,7 +217,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
     const optionsParam = params.get('options');
     const botCountParam = params.get('botCount');
 
-    this.form = this.fb.group({});
+    this.form = this.fb.record<OptionValue>({});
 
     this.gamesService.getGameOptions().subscribe((opts) => {
       for (const opt of opts) {
@@ -227,7 +240,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
         try {
           const init = JSON.parse(optionsParam) as Record<string, string>;
           for (const [k, v] of Object.entries(init)) {
-            const ctrl = this.form.get(k);
+            const ctrl = this.control(k);
             if (!ctrl) continue;
             const opt = opts.find((o) => o.key === k);
             ctrl.setValue(this.coerceOptionFromString(opt?.type, v), { emitEvent: false });
@@ -239,7 +252,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
       // Standalone botCount param overrides anything in the JSON (GWT may send it separately).
       if (botCountParam !== null) {
-        this.form.get('botCount')?.setValue(Number(botCountParam), { emitEvent: false });
+        this.control('botCount')?.setValue(Number(botCountParam), { emitEvent: false });
       }
 
       this.fetchPreview();
@@ -248,7 +261,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
       this.form.valueChanges
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe((v) => this.botCount.set(Number(v['botCount'] ?? 0)));
-      this.botCount.set(Number(this.form.get('botCount')?.value ?? 0));
+      this.botCount.set(Number(this.control('botCount')?.value ?? 0));
 
       if (isEmbed) {
         // Immediately post the current options so the host has them even before
@@ -325,10 +338,10 @@ export class SettingsComponent implements OnInit, OnDestroy {
     if (!opts || Object.keys(opts).length === 0) return;
     this.suppressLobbySync = true;
     for (const [key, value] of Object.entries(opts)) {
-      const ctrl = this.form.get(key);
+      const ctrl = this.control(key);
       if (!ctrl) continue;
       const opt = this.gameOptions().find((o) => o.key === key);
-      let coerced: unknown = value;
+      let coerced = value as OptionValue;
       if (opt?.type === GameOption.TypeEnum.BOOLEAN) coerced = Boolean(value);
       else if (opt?.type === GameOption.TypeEnum.INTEGER) coerced = Number(value);
       if (ctrl.value !== coerced) ctrl.setValue(coerced, { emitEvent: false });
@@ -344,8 +357,8 @@ export class SettingsComponent implements OnInit, OnDestroy {
   // Registers a mutually exclusive pair and immediately enforces the current state.
   // Also re-enforces whenever either control changes.
   private setupMutualExclusion(keyA: string, keyB: string): void {
-    const ctrlA = this.form.get(keyA);
-    const ctrlB = this.form.get(keyB);
+    const ctrlA = this.control(keyA);
+    const ctrlB = this.control(keyB);
     if (!ctrlA || !ctrlB) return;
 
     this.mutualExclusionPairs.push([keyA, keyB]);
@@ -363,11 +376,11 @@ export class SettingsComponent implements OnInit, OnDestroy {
     // "disable" (e.g. picking doubleA disables doubleB, but the doubleB/bigPoints pair re-enabled it).
     const blocked = new Set<string>();
     for (const [keyA, keyB] of this.mutualExclusionPairs) {
-      if (this.form.get(keyA)?.value) blocked.add(keyB);
-      if (this.form.get(keyB)?.value) blocked.add(keyA);
+      if (this.control(keyA)?.value) blocked.add(keyB);
+      if (this.control(keyB)?.value) blocked.add(keyA);
     }
     for (const key of new Set(this.mutualExclusionPairs.flat())) {
-      const ctrl = this.form.get(key);
+      const ctrl = this.control(key);
       if (!ctrl) continue;
       if (blocked.has(key)) {
         if (ctrl.value) ctrl.setValue(false, { emitEvent: false });

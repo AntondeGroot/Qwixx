@@ -8,6 +8,13 @@
     <Package name="~nl\.adg\.qwixx\.generated.*"/>
   </Match>
 
+  <!-- Spring passes these classes' constructors its own shared beans; keeping that same object, not a
+       copy, is the point. ArchitectureTest keeps Spring components in these two packages. -->
+  <Match>
+    <Package name="~nl\.adg\.qwixx\.(web|config)"/>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+  </Match>
+
   <!-- Mutable domain objects: callers read and write through the returned references in place -->
   <Match>
     <Class name="nl.adg.qwixx.state.GameState"/>

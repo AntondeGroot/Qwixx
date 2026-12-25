@@ -27,21 +27,22 @@ import nl.adg.qwixx.generated.model.MoveResultDto;
 import nl.adg.qwixx.rules.IllegalMoveException;
 import nl.adg.qwixx.state.GameState;
 import nl.adg.qwixx.state.SheetLayout;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
 public class MovesApiDelegateImpl implements MovesApiDelegate {
 
-    @Autowired
-    private SseEmitterRegistry sseRegistry;
+    private final SseEmitterRegistry sseRegistry;
+    private final GameFinishedNotifier gameFinishedNotifier;
+    private final BotTurnDriver botDriver;
 
-    @Autowired
-    private GameFinishedNotifier gameFinishedNotifier;
-
-    @Autowired
-    private BotTurnDriver botDriver;
+    public MovesApiDelegateImpl(SseEmitterRegistry sseRegistry,
+            GameFinishedNotifier gameFinishedNotifier, BotTurnDriver botDriver) {
+        this.sseRegistry = sseRegistry;
+        this.gameFinishedNotifier = gameFinishedNotifier;
+        this.botDriver = botDriver;
+    }
 
     @Override
     public ResponseEntity<MoveResponseDto> makeMove(String sessionId, String playerId,

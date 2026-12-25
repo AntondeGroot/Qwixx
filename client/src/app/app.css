@@ -31,8 +31,10 @@
   width: 40px;
   height: 40px;
 
-  &:hover {
-    opacity: 0.7;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: 0.7;
+    }
   }
 }
 
@@ -113,8 +115,10 @@
   background: #d32f2f;
   color: #fff;
 
-  &:hover {
-    background: #b71c1c;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #b71c1c;
+    }
   }
 }
 
@@ -122,7 +126,9 @@
   background: #e0e0e0;
   color: #000;
 
-  &:hover {
-    background: #bdbdbd;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #bdbdbd;
+    }
   }
 }

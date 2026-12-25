@@ -144,8 +144,10 @@
   --glow-mid: rgba(0, 229, 255, 0.75);
 }
 
-.cell.clickable:hover {
-  filter: brightness(1.2);
+@media (hover: hover) and (pointer: fine) {
+  .cell.clickable:hover {
+    filter: brightness(1.2);
+  }
 }
 
 .cell.big-points-cell {

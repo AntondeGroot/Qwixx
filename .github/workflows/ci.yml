@@ -71,6 +71,10 @@ jobs:
         run: npm run lint
         working-directory: client
 
+      - name: Lint styles
+        run: npm run lint:styles
+        working-directory: client
+
       - name: Format check
         run: npm run format:check
         working-directory: client

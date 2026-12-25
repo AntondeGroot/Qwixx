@@ -28,8 +28,10 @@
   letter-spacing: 0.02em;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 
-  &:hover {
-    background: #388e3c;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #388e3c;
+    }
   }
   &:active {
     transform: scale(0.97);
@@ -73,8 +75,10 @@
     width: 24px;
     height: 24px;
   }
-  &:hover {
-    color: #000;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: #000;
+    }
   }
 }
 
